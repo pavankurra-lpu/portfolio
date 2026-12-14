@@ -51,7 +51,7 @@ export function AboutPage() {
               <p>
                 I&apos;m <strong className="text-[#0C0C0E]">Kurra Pavan</strong>, a B.Tech Computer
                 Science and Engineering graduate from{' '}
-                <strong className="text-[#0C0C0E]">Lovely Professional University (2023–2026)</strong>
+                <strong className="text-[#0C0C0E]">Lovely Professional University (2023–2027)</strong>
                 . My focus lies in software development, interactive web interfaces, and exploring
                 how technology can simplify real-world workflows.
               </p>

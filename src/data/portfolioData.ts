@@ -243,7 +243,7 @@ export const EDUCATION_TIMELINE = [
   {
     degree: 'B.Tech — Computer Science and Engineering',
     institution: 'Lovely Professional University (LPU)',
-    period: '2023 – 2026',
+    period: '2023 – 2027',
     note: 'Core software engineering, data structures, web development, and applied project building.',
   },
   {

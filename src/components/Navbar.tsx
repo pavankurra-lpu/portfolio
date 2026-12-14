@@ -80,13 +80,13 @@ export function Navbar() {
 
           {/* Right CTA */}
           <div className="hidden md:flex items-center shrink-0">
-            <Link
-              to="/contact"
+            <a
+              href={`mailto:${PERSONAL_INFO.email}`}
               className="group inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF4D29] hover:bg-[#e53e1c] text-white text-xs font-semibold transition-colors whitespace-nowrap"
             >
               <span>Start a Conversation</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
