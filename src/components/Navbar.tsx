@@ -1,22 +1,28 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
-const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'Work', to: '/work' },
+  { label: 'About', to: '/about' },
+  { label: 'Experience', to: '/experience' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -26,61 +32,68 @@ export function Navbar() {
       <nav
         aria-label="Primary Navigation"
         className={`mx-auto max-w-5xl border transition-all duration-300 pointer-events-auto ${
-          mobileOpen ? 'rounded-2xl bg-[#0D0F17]/95 backdrop-blur-xl border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.6)]' : 'rounded-full'
+          mobileOpen ? 'rounded-2xl' : 'rounded-full'
         } ${
-          scrolled
-            ? 'bg-[#0D0F17]/85 backdrop-blur-xl border-white/12 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-            : 'bg-[#0D0F17]/60 backdrop-blur-md border-white/8'
+          scrolled || mobileOpen
+            ? 'bg-[#F4F2ED]/92 backdrop-blur-xl border-[#0C0C0E]/12 shadow-[0_8px_32px_rgba(12,12,14,0.08)]'
+            : 'bg-[#F4F2ED]/75 backdrop-blur-md border-[#0C0C0E]/8'
         }`}
       >
-        <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 gap-2">
-          <a
-            href="#top"
-            className="font-mono text-sm font-semibold tracking-wider text-white hover:text-blue-400 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
+        <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 gap-3">
+          <Link
+            to="/"
+            className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-[#0C0C0E] hover:text-[#FF4D29] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
           >
-            <span className="h-2 w-2 rounded-full bg-blue-500 shadow-[0_0_10px_#3B82F6]" />
-            <span>{PERSONAL_INFO.shortMark}</span>
-          </a>
+            <span className="h-2 w-2 rounded-full bg-[#FF4D29]" />
+            <span>{PERSONAL_INFO.monogram}</span>
+          </Link>
 
-          {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs lg:text-sm text-[#9499A8] hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+          {/* Desktop Navigation */}
+          <ul className="hidden md:flex items-center gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.to === '/'
+                  ? location.pathname === '/'
+                  : location.pathname.startsWith(item.to);
+
+              return (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-colors whitespace-nowrap ${
+                      isActive ? 'text-[#F4F2ED]' : 'text-[#5A5852] hover:text-[#0C0C0E]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-[#0C0C0E] -z-10"
+                      />
+                    )}
+                    <span>{item.label}</span>
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
 
-          {/* Right actions */}
-          <div className="hidden md:flex items-center gap-2 shrink-0">
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#9499A8] hover:text-white border border-white/10 hover:border-white/20 transition-colors whitespace-nowrap"
+          {/* Right CTA */}
+          <div className="hidden md:flex items-center shrink-0">
+            <Link
+              to="/contact"
+              className="group inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF4D29] hover:bg-[#e53e1c] text-white text-xs font-semibold transition-colors whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500 hover:bg-blue-400 text-white transition-colors shadow-[0_0_20px_rgba(59,130,246,0.3)] whitespace-nowrap"
-            >
-              <span>Let&apos;s Connect</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+              <span>Start a Conversation</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
           </div>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-full text-[#9499A8] hover:text-white hover:bg-white/10 transition-colors"
+            className="md:hidden p-2 rounded-full text-[#0C0C0E] hover:bg-[#0C0C0E]/5 transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -88,39 +101,41 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile drawer */}
-        {mobileOpen && (
-          <div className="md:hidden border-t border-white/10 px-4 py-4 space-y-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm text-[#9499A8] hover:text-white hover:bg-white/5 transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="pt-2 flex items-center gap-2">
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-white/10 text-white hover:bg-white/5"
-              >
-                View Resume
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-500 text-white"
-              >
-                Let&apos;s Connect
-              </a>
-            </div>
-          </div>
-        )}
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="md:hidden overflow-hidden border-t border-[#0C0C0E]/10"
+            >
+              <div className="px-4 py-4 space-y-1">
+                {NAV_ITEMS.map((item) => {
+                  const isActive =
+                    item.to === '/'
+                      ? location.pathname === '/'
+                      : location.pathname.startsWith(item.to);
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#0C0C0E] text-[#F4F2ED]'
+                          : 'text-[#5A5852] hover:text-[#0C0C0E] hover:bg-[#0C0C0E]/5'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D29]" />}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );

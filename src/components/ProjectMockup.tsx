@@ -1,8 +1,8 @@
 import { ShieldAlert, MapPin, Wallet, Stethoscope, FileText, FlaskConical, Sparkles, Crown, Lock } from 'lucide-react';
-import { Project } from '../data/portfolioData';
+import { ProjectCaseStudy } from '../data/portfolioData';
 
 interface ProjectMockupProps {
-  project: Project;
+  project: ProjectCaseStudy;
 }
 
 export function ProjectMockup({ project }: ProjectMockupProps) {

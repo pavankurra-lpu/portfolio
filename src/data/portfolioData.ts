@@ -1,241 +1,284 @@
-export interface Project {
-  id: string;
+export interface ProjectCaseStudy {
+  slug: 'snhop' | 'opd' | 'ekadanta' | 'aura-hr';
   index: string;
   title: string;
-  subtitle: string;
+  shortTitle: string;
+  category: string;
   status: string;
+  isFlagship?: boolean;
   isInProgress?: boolean;
   liveUrl: string;
-  description: string;
-  note?: string;
-  features: string[];
+  tagline: string;
+  intro: string;
+  problem: string;
+  solution: string;
+  disclaimer?: string;
+  features: { title: string; detail: string }[];
+  implementation: string[];
   techStack: string[];
-  accentColor: string;
   mockupType: 'snhop' | 'ayuva' | 'ekadanta' | 'aurahr';
-}
-
-export interface SkillCategory {
-  id: string;
-  title: string;
-  subtitle: string;
-  skills: string[];
-}
-
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  period?: string;
-  detail: string;
-}
-
-export interface CertificationItem {
-  title: string;
-  issuer: string;
-  category: string;
+  accentBg: string;
 }
 
 export const PERSONAL_INFO = {
-  name: 'Kurra Pavan',
-  shortMark: '// KP',
-  role: 'Computer Science Graduate | Developer | Problem Solver',
-  heroHeadline: 'Building Digital Experiences That Solve Real Problems.',
-  heroIntro:
-    "I'm a Computer Science graduate passionate about building practical digital products, interactive web applications, and technology-driven solutions. I enjoy transforming ideas into functional experiences through development, problem-solving, and continuous learning.",
+  name: 'KURRA PAVAN',
+  displayName: 'Kurra Pavan',
+  monogram: '// KP',
+  headline: 'Building Digital Experiences Through Code & Creativity.',
+  description:
+    'Computer Science graduate passionate about developing practical digital products, thoughtful interfaces, and technology-driven solutions.',
   email: 'pavankurra555@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pavan-kurra/',
   github: 'https://github.com/pavankurra-lpu',
   resumeUrl: '/Kurra_Pavan_Resume.pdf',
 };
 
-export const ABOUT_DOMAINS = [
+export const PROJECTS: ProjectCaseStudy[] = [
   {
-    title: 'Highway Operations & FASTag Systems',
-    description:
-      'Simulating unified traveller services, interactive route toll estimation, and highway command workflows.',
-  },
-  {
-    title: 'Hospital Management Workflows',
-    description:
-      'Centralizing scattered outpatient records, patient information, and follow-up processes into one portal.',
-  },
-  {
-    title: 'Digital Solutions & Web Experiences',
-    description:
-      'Crafting conversion-focused business websites with clear service architecture and modern UI.',
-  },
-  {
-    title: 'HR Management Dashboards',
-    description:
-      'Prototyping internal management interfaces for employee workflows and administrative visibility.',
-  },
-];
-
-export const PROJECTS: Project[] = [
-  {
-    id: 'snhop',
+    slug: 'snhop',
     index: '01',
-    title: 'Smart National Highway Operations Platform (SNHOP)',
-    subtitle: 'Unified Highway Ecosystem Simulation',
-    status: 'Simulation Project',
+    title: 'Smart National Highway Operations Platform',
+    shortTitle: 'SNHOP',
+    category: 'Simulation Platform • Flagship',
+    status: 'Live Simulation',
+    isFlagship: true,
     liveUrl: 'https://smart-national-highway-operations-p.vercel.app/',
-    description:
-      'A unified highway operations platform designed to simulate different aspects of India’s national highway ecosystem, bringing traveller services and administrative operations into one digital environment.',
-    note: 'Built as a technical simulation demonstrating unified highway operations—not an official NHAI system, and does not process real FASTag payments or contact real emergency services.',
+    tagline: 'Unified highway management workflows, traveller services, and command operations.',
+    intro:
+      'A unified highway operations platform that simulates India’s national highway management workflows—combining traveller services, FASTag wallet simulation, interactive mapping, vehicle tracking, and emergency operations in a single digital environment.',
+    problem:
+      'Highway travellers and operations teams interact with fragmented touchpoints—toll estimation, route navigation, plaza identification, emergency SOS, and corridor monitoring typically live in disconnected interfaces.',
+    solution:
+      'SNHOP models both sides of the highway ecosystem in one cohesive gateway: a Citizen Transit Traveller Portal and a Level-4 Operations Control interface, demonstrating how telemetry, route toll calculations, and alert workflows can operate together.',
+    disclaimer:
+      'Simulation Notice: SNHOP is explicitly built as a technical simulation project. It is not an official NHAI deployment, does not process real FASTag payments, and does not contact real emergency services.',
     features: [
-      'FASTag wallet and toll transaction simulation',
-      'Highway route planning using interactive maps',
-      'Toll plaza identification and route-based toll cost estimation',
-      'Vehicle journey tracking',
-      'Emergency SOS and dispatch workflows',
-      'Admin operations dashboard & highway alerts monitoring',
-      'Traveller portal and operations control interface',
+      {
+        title: 'FASTag Wallet & Toll Simulation',
+        detail: 'Simulated wallet balance management and plaza-level toll transaction tracking.',
+      },
+      {
+        title: 'Interactive Maps & Route Planning',
+        detail: 'Route planning with interactive highway mapping and corridor visualization.',
+      },
+      {
+        title: 'Toll Plaza Identification & Cost Estimation',
+        detail: 'Identifies plazas along planned routes and estimates total route-based toll charges.',
+      },
+      {
+        title: 'Vehicle Journey Tracking',
+        detail: 'Simulated live vehicle transit progress across highway segments.',
+      },
+      {
+        title: 'Emergency SOS & Dispatch Workflows',
+        detail: 'Structured SOS trigger and simulated dispatch response interface.',
+      },
+      {
+        title: 'Admin Operations & Highway Alerts',
+        detail: 'Centralized operations dashboard for monitoring corridor status and highway alerts.',
+      },
+    ],
+    implementation: [
+      'Dual-mode gateway architecture separating Traveller Portal and Operations Control views',
+      'Interactive map integration paired with route-based toll plaza calculation logic',
+      'Modular frontend state for simulated wallet, journey telemetry, and SOS alert states',
+      'Deployed on Vercel with responsive dark-command UI',
     ],
     techStack: ['JavaScript', 'HTML', 'CSS', 'Interactive Maps', 'Vercel'],
-    accentColor: '#3B82F6',
     mockupType: 'snhop',
+    accentBg: '#121520',
   },
   {
-    id: 'ayuva',
+    slug: 'opd',
     index: '02',
-    title: 'AYUVA Health – Hospital Outpatient & Records Portal',
-    subtitle: 'Centralized Hospital Records & Workflows',
+    title: 'Hospital OPD Management Platform',
+    shortTitle: 'AYUVA Health',
+    category: 'Healthcare Web Application',
     status: 'Live Web App',
     liveUrl: 'https://opd-rosy.vercel.app/login',
-    description:
-      'A hospital-focused digital platform designed to bring multiple hospital-related records and workflows into one application instead of requiring separate files and disconnected processes.',
+    tagline: 'Multiple hospital files. One unified application.',
+    intro:
+      'A hospital-focused digital application designed to consolidate scattered hospital-related files, records, and outpatient workflows into a single organized platform.',
+    problem:
+      'Outpatient departments often rely on separate physical files and disconnected processes for patient details, visit records, and follow-up tracking—slowing down both patients and staff.',
+    solution:
+      'AYUVA Health brings multiple hospital-related records and outpatient workflows into one unified application with role-focused entry points for patients, new registrations, and staff & doctors.',
     features: [
-      'Centralized hospital information architecture',
-      'Multiple hospital records accessible through one application',
-      'Patient-related information and outpatient workflows',
-      'Follow-up management in an organized digital interface',
-      'Unified experience for hospital-related operations',
+      {
+        title: 'Centralized Hospital Information',
+        detail: 'Brings clinic timings, helpline access, and outpatient information into one view.',
+      },
+      {
+        title: 'Organized Hospital Records',
+        detail: 'Replaces scattered files with unified access to hospital-related records in one app.',
+      },
+      {
+        title: 'Patient-Related Workflows',
+        detail: 'Structured entry for Patient Login, New Registration, and Staff & Doctors.',
+      },
+      {
+        title: 'Follow-Up Management',
+        detail: 'Keeps ongoing outpatient follow-ups organized within the same digital platform.',
+      },
+    ],
+    implementation: [
+      'Clean healthcare-first UI with clear contrast and approachable teal visual hierarchy',
+      'Multi-tab authentication gateway (Patient Login, New Register, Staff & Doctors)',
+      'Structured feature cards for OPD queues, prescriptions, lab reports, and medicine tracking',
+      'Hosted on Vercel for instant browser access',
     ],
     techStack: ['JavaScript', 'HTML', 'CSS', 'Web Portal UI', 'Vercel'],
-    accentColor: '#14B8A6',
     mockupType: 'ayuva',
+    accentBg: '#0E2224',
   },
   {
-    id: 'ekadanta',
+    slug: 'ekadanta',
     index: '03',
     title: 'Ekadanta Digital Solutions',
-    subtitle: 'Digital Solutions & Performance Marketing Web Experience',
+    shortTitle: 'Ekadanta',
+    category: 'Digital Solutions & Brand Web',
     status: 'Live Website',
     liveUrl: 'https://ekadanta-digital-solutions.vercel.app/',
-    description:
-      'A digital solutions and performance-marketing website built to present digital services and business growth solutions with strong visual presentation, clear service architecture, and conversion-focused sections.',
+    tagline: 'Business growth architecture, service clarity, and conversion-focused web design.',
+    intro:
+      'A digital solutions and performance-marketing website crafted to present modern digital services, growth strategy, and direct client conversion flows with an editorial ivory-and-gold aesthetic.',
+    problem:
+      'Service businesses need more than a generic brochure—they need clear service architecture, immediate credibility, and frictionless paths for prospective clients to request an audit or start a conversation.',
+    solution:
+      'Designed a conversion-oriented web experience with structured service sections, editorial serif typography, clear pricing/audit navigation, and direct WhatsApp & marketing-plan calls to action.',
     features: [
-      'SEO and Generative Engine Optimization (GEO)',
-      'Meta and Google Ads management',
-      'Social media strategy and content',
-      'Website design and development',
-      'WhatsApp marketing and automation',
-      'Brand identity, design systems & video/reels production',
+      {
+        title: 'SEO & Generative Engine Optimization (GEO)',
+        detail: 'Positioned for both traditional search visibility and AI-era answer engines.',
+      },
+      {
+        title: 'Performance Ads & Social Strategy',
+        detail: 'Dedicated service architecture for Meta Ads, Google Ads, and social content.',
+      },
+      {
+        title: 'Website Design & WhatsApp Automation',
+        detail: 'High-converting web experiences paired with automated WhatsApp client flows.',
+      },
+      {
+        title: 'Brand Identity & Video Production',
+        detail: 'Cohesive design systems and short-form video/reels production offerings.',
+      },
+    ],
+    implementation: [
+      'Editorial typography pairing with warm ivory-and-gold brand palette',
+      'Conversion-focused hero and announcement bar with direct WhatsApp & Free Audit CTAs',
+      'Modular service, pricing, and tools navigation structure',
+      'Responsive layout deployed on Vercel',
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI', 'Vercel'],
-    accentColor: '#EAB308',
     mockupType: 'ekadanta',
+    accentBg: '#1A1610',
   },
   {
-    id: 'aurahr',
+    slug: 'aura-hr',
     index: '04',
-    title: 'Aura HR – HR Management Dashboard',
-    subtitle: 'Internal Business Tool & Management Interface',
-    status: 'In Progress',
+    title: 'Aura HR — Employee Management Concept',
+    shortTitle: 'Aura HR',
+    category: 'Internal Business Tool Concept',
+    status: 'IN PROGRESS — EARLY PROTOTYPE',
     isInProgress: true,
     liveUrl: 'https://hr-employee-dashboard-navy.vercel.app/',
-    description:
-      'An HR and employee management dashboard concept currently under development, built as an experimental project to explore internal business tools and structured management interfaces.',
-    note: 'Early prototype / work in progress — actively evolving rather than a production-ready HR suite.',
+    tagline: 'Experimental HR and employee management dashboard interface under active iteration.',
+    intro:
+      'An experimental HR and employee management dashboard concept built to explore internal business tooling, role-based portal entry, and clean management UI patterns.',
+    problem:
+      'Internal HR tools are often cluttered and dated. This prototype explores how a focused, calm, midnight-navy interface can structure administrative and employee entry flows.',
+    solution:
+      'Created an early-stage portal foundation featuring role-aware entry (Admin and Employee accounts) and a refined dark-navy & gold visual system as a sandbox for future HR modules.',
+    disclaimer:
+      'Work in Progress: Aura HR is an early prototype and experimental concept—not a finished or production-ready HR platform.',
     features: [
-      'Role-based portal entry (Admin & Employee views)',
-      'Clean internal management interface layout',
-      'Foundational authentication & dashboard structure',
-      'Designed for iterative expansion of HR workflows',
+      {
+        title: 'Focused Portal Entry',
+        detail: 'Minimalist authentication screen with Admin and Employee role demo access.',
+      },
+      {
+        title: 'Internal Tooling Aesthetic',
+        detail: 'Midnight-navy and gold visual language designed for clarity and low visual fatigue.',
+      },
+      {
+        title: 'Iterative Architecture',
+        detail: 'Structured as an evolving frontend prototype for employee management workflows.',
+      },
+    ],
+    implementation: [
+      'Centered card layout with restrained midnight-navy surface elevation',
+      'Role-based demo credential preview for testing Admin vs Employee flows',
+      'Deployed early prototype on Vercel for iterative UI testing',
     ],
     techStack: ['JavaScript', 'HTML', 'CSS', 'Dashboard UI', 'Vercel'],
-    accentColor: '#8B5CF6',
     mockupType: 'aurahr',
+    accentBg: '#101424',
   },
 ];
 
-export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    id: 'languages',
-    title: 'Programming Languages',
-    subtitle: 'Core foundations & problem solving',
-    skills: ['Python', 'C', 'JavaScript'],
-  },
-  {
-    id: 'web',
-    title: 'Web Development',
-    subtitle: 'Frontend interfaces & server basics',
-    skills: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express.js'],
-  },
-  {
-    id: 'data',
-    title: 'Libraries & Data Tools',
-    subtitle: 'Data analysis & machine learning',
-    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn'],
-  },
-  {
-    id: 'tools',
-    title: 'Tools & Platforms',
-    subtitle: 'Version control, notebooks & deployment',
-    skills: ['Git', 'GitHub', 'VS Code', 'Google Colab', 'Vercel'],
-  },
+export const SKILLS_GROUPED = [
+  { category: 'Programming', items: ['Python', 'C', 'JavaScript'] },
+  { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript'] },
+  { category: 'Backend', items: ['Node.js', 'Express.js'] },
+  { category: 'Libraries', items: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn'] },
+  { category: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Google Colab', 'Vercel'] },
 ];
 
-export const EXPERIENCE = {
+export const EXPERIENCE_ITEM = {
   role: 'Business Development Executive Intern',
   company: 'Learners Track',
   period: 'October 2026 – Present',
+  summary:
+    'Working directly with students and prospective learners—bridging technical training programs with real student goals through structured outreach and clear communication.',
   highlights: [
     'Student outreach and engagement across academic communities',
-    'Lead generation and structured follow-up workflows',
+    'Lead generation and consistent follow-up management',
     'Promoting technical training and internship programs',
-    'Clear communication and client interaction',
-    'Understanding customer requirements and aligning program solutions',
+    'Client interaction, active listening, and requirement discovery',
   ],
 };
 
-export const EDUCATION: EducationItem[] = [
+export const EDUCATION_TIMELINE = [
   {
-    degree: 'B.Tech – Computer Science and Engineering',
+    degree: 'B.Tech — Computer Science and Engineering',
     institution: 'Lovely Professional University (LPU)',
     period: '2023 – 2026',
-    detail: 'Undergraduate engineering studies focused on software development, data structures, and applied computing.',
+    note: 'Core software engineering, data structures, web development, and applied project building.',
   },
   {
     degree: 'Intermediate',
     institution: 'Bhashyam Junior College',
-    detail: 'Higher secondary education with a focus on mathematics and sciences.',
+    period: 'Completed',
+    note: 'Higher secondary studies in mathematics and sciences.',
   },
   {
     degree: 'Matriculation',
     institution: 'Live IIT Olympiad School',
-    detail: 'Secondary school foundation in mathematics, science, and analytical reasoning.',
+    period: 'Completed',
+    note: 'Secondary school foundation in analytical problem solving.',
   },
 ];
 
-export const CERTIFICATIONS: CertificationItem[] = [
+export const CERTIFICATIONS = [
   {
     title: 'Oracle Data Platform 2025 Certified Foundations Associate',
     issuer: 'Oracle',
-    category: 'Data Platforms',
+    tag: 'Data',
   },
   {
     title: 'Oracle Cloud Infrastructure AI Foundations Associate',
     issuer: 'Oracle',
-    category: 'Cloud & AI',
+    tag: 'Cloud & AI',
   },
   {
     title: 'Cloud Computing',
     issuer: 'NPTEL',
-    category: 'Cloud Systems',
+    tag: 'Cloud',
   },
   {
     title: 'Computer Communications',
     issuer: 'Coursera',
-    category: 'Networking',
+    tag: 'Networking',
   },
 ];
