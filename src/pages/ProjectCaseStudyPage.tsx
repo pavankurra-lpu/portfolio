@@ -35,32 +35,36 @@ export function ProjectCaseStudyPage({ slug }: ProjectCaseStudyPageProps) {
   const isMahi = slug === 'mahi';
   const isDarkCanvas = isMahi || slug === 'snhop' || slug === 'ekadanta';
 
-  // MAHI changes page colour to wine and gold, then returns on route change
+  // MAHI changes page colour to wine and gold; other projects use solid studio colors
   const canvasClass = isMahi
-    ? 'bg-[#3D0E1D] text-[#F3E5AB]'
+    ? 'bg-[#3E0A16] text-[#F5F3EE]'
     : slug === 'snhop'
-      ? 'bg-[#111113] text-[#F4F2ED]'
+      ? 'bg-[#0B0D17] text-[#F5F3EE]'
       : slug === 'ekadanta'
-        ? 'bg-[#1A1610] text-[#F4F2ED]'
-        : 'bg-[#F4F2ED] text-[#111113]';
+        ? 'bg-[#3D5AFE] text-[#F5F3EE]'
+        : 'bg-[#F5F3EE] text-[#0B0D17]';
 
-  const curtainColor = isMahi ? '#3D0E1D' : '#111113';
+  const curtainColor = isMahi
+    ? '#3E0A16'
+    : slug === 'ekadanta'
+      ? '#3D5AFE'
+      : '#0B0D17';
   const mutedText = isMahi
-    ? 'text-[#F3E5AB]/80'
+    ? 'text-[#F5F3EE]/80'
     : isDarkCanvas
-      ? 'text-[#A19E96]'
-      : 'text-[#585650]';
+      ? 'text-[#F5F3EE]/75'
+      : 'text-[#0B0D17]/75';
   const surfaceBg = isMahi
-    ? 'bg-[#2A0913]'
+    ? 'bg-[#2A0710]'
     : slug === 'snhop'
-      ? 'bg-[#1A1A1E]'
+      ? 'bg-[#151828]'
       : slug === 'ekadanta'
-        ? 'bg-[#262017]'
-        : 'bg-[#EAE6DE]';
+        ? 'bg-[#2A44D8]'
+        : 'bg-[#E6E2D8]';
   const accentBtn = isMahi
-    ? 'bg-[#D4AF37] hover:bg-white text-[#2A0913]'
-    : 'bg-[#FF4D29] hover:bg-[#e53e1c] text-white';
-  const accentText = isMahi ? 'text-[#D4AF37]' : 'text-[#FF4D29]';
+    ? 'bg-[#D4AF37] hover:bg-[#F5F3EE] text-[#3E0A16]'
+    : 'bg-[#FF6A3D] hover:bg-[#F5F3EE] text-[#0B0D17]';
+  const accentText = isMahi ? 'text-[#D4AF37]' : slug === 'ekadanta' ? 'text-[#F5F3EE]' : 'text-[#FF6A3D]';
 
   return (
     <PageTransition

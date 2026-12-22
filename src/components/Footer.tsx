@@ -8,15 +8,15 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#111113] text-[#F4F2ED] pt-16 pb-10 px-4 sm:px-8">
+    <footer className="bg-[#0B0D17] text-[#F5F3EE] pt-16 pb-10 px-4 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-12">
         <div className="grid md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-6 space-y-4">
-            <span className="text-sm font-semibold text-[#FF4D29]">{PERSONAL_INFO.monogram}</span>
+            <span className="text-sm font-bold text-[#FF6A3D]">{PERSONAL_INFO.name}</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold">
-              Let&apos;s build something thoughtful
+              Let&apos;s build something people enjoy using
             </h2>
-            <p className="text-sm text-[#A19E96] max-w-md leading-relaxed">
+            <p className="text-sm text-[#F5F3EE]/70 max-w-md leading-relaxed">
               Computer Science graduate focused on practical web applications, client storefronts,
               and clean user interfaces.
             </p>

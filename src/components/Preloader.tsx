@@ -5,57 +5,81 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
-const LETTERS = 'Kurra Pavan'.split('');
+const NAME_CHARS = 'Kurra Pavan'.split('');
 
 export function Preloader({ onComplete }: PreloaderProps) {
   const prefersReduced = useReducedMotion();
-  const [visible, setVisible] = useState(true);
+  const [stage, setStage] = useState<'assemble' | 'split' | 'done'>('assemble');
 
   useEffect(() => {
-    const alreadyShown = sessionStorage.getItem('kp_preloader_seen');
-    if (prefersReduced || alreadyShown) {
-      setVisible(false);
+    const seen = sessionStorage.getItem('kp_studio_preloader');
+    if (prefersReduced || seen) {
+      setStage('done');
       onComplete();
       return;
     }
 
-    sessionStorage.setItem('kp_preloader_seen', '1');
-    const timer = setTimeout(() => {
-      setVisible(false);
-      setTimeout(onComplete, 420);
-    }, 950);
+    sessionStorage.setItem('kp_studio_preloader', '1');
+    const splitTimer = setTimeout(() => setStage('split'), 700);
+    const doneTimer = setTimeout(() => {
+      setStage('done');
+      onComplete();
+    }, 1250);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(splitTimer);
+      clearTimeout(doneTimer);
+    };
   }, [prefersReduced, onComplete]);
 
   return (
     <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ y: 0 }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-[#111113] text-[#F4F2ED] flex items-center justify-center p-6"
+      {stage !== 'done' && (
+        <div
           aria-hidden="true"
+          className="fixed inset-0 z-[100] pointer-events-none overflow-hidden"
         >
-          <div className="font-display text-4xl sm:text-6xl md:text-7xl font-bold flex overflow-hidden">
-            {LETTERS.map((char, idx) => (
-              <motion.span
-                key={`${char}-${idx}`}
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{
-                  duration: 0.38,
-                  delay: idx * 0.035,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={char === ' ' ? 'w-4 sm:w-6' : 'inline-block'}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
+          {/* Top split curtain */}
+          <motion.div
+            initial={{ y: '0%' }}
+            animate={{ y: stage === 'split' ? '-100%' : '0%' }}
+            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#0B0D17]"
+          />
+
+          {/* Bottom split curtain */}
+          <motion.div
+            initial={{ y: '0%' }}
+            animate={{ y: stage === 'split' ? '100%' : '0%' }}
+            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0B0D17]"
+          />
+
+          {/* Assembling Name */}
+          <motion.div
+            animate={{ opacity: stage === 'split' ? 0 : 1 }}
+            transition={{ duration: 0.25 }}
+            className="relative z-10 h-full flex items-center justify-center px-6"
+          >
+            <div className="font-display text-4xl sm:text-6xl font-extrabold text-[#F5F3EE] flex">
+              {NAME_CHARS.map((char, idx) => (
+                <motion.span
+                  key={`${char}-${idx}`}
+                  initial={{ y: idx % 2 === 0 ? 28 : -28, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.36,
+                    delay: idx * 0.03,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={char === ' ' ? 'w-3 sm:w-5' : 'inline-block'}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );

@@ -13,7 +13,6 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
@@ -21,31 +20,19 @@ export function Navbar() {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
-      <nav
-        aria-label="Primary Navigation"
-        className={`mx-auto max-w-5xl border transition-all duration-300 pointer-events-auto ${
-          mobileOpen ? 'rounded-2xl' : 'rounded-full'
-        } ${
-          scrolled || mobileOpen
-            ? 'bg-[#F4F2ED]/95 backdrop-blur-xl border-[#111113]/12 shadow-[0_8px_32px_rgba(17,17,19,0.08)]'
-            : 'bg-[#F4F2ED]/85 backdrop-blur-md border-[#111113]/10'
-        }`}
-      >
-        <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 gap-3">
+    <>
+      <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-4 pointer-events-none">
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto max-w-6xl rounded-full bg-[#0B0D17]/85 backdrop-blur-md px-4 sm:px-6 py-2 flex items-center justify-between gap-4 pointer-events-auto"
+        >
           <Link
             to="/"
-            className="text-sm font-semibold text-[#111113] hover:text-[#FF4D29] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2.5 text-sm font-bold text-[#F5F3EE] hover:text-[#FF6A3D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#FF6A3D] rounded-full px-2"
           >
-            <span className="h-2 w-2 rounded-full bg-[#FF4D29]" />
-            <span>{PERSONAL_INFO.monogram}</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF6A3D]" />
+            <span>{PERSONAL_INFO.name}</span>
           </Link>
 
           <ul className="hidden md:flex items-center gap-1">
@@ -59,15 +46,15 @@ export function Navbar() {
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
-                    className={`relative px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-colors whitespace-nowrap ${
-                      isActive ? 'text-[#F4F2ED]' : 'text-[#585650] hover:text-[#111113]'
+                    className={`relative min-h-[44px] inline-flex items-center px-4 rounded-full text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#FF6A3D] ${
+                      isActive ? 'text-[#0B0D17]' : 'text-[#F5F3EE]/80 hover:text-[#F5F3EE]'
                     }`}
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="nav-active-pill"
+                        layoutId="studio-nav-pill"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#111113] -z-10"
+                        className="absolute inset-y-1.5 inset-x-0 rounded-full bg-[#F5F3EE] -z-10"
                       />
                     )}
                     <span>{item.label}</span>
@@ -80,59 +67,67 @@ export function Navbar() {
           <div className="hidden md:flex items-center shrink-0">
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="group inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF4D29] hover:bg-[#e53e1c] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-5 rounded-full bg-[#FF6A3D] hover:bg-[#F5F3EE] text-[#0B0D17] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white"
             >
               <span>Start a Conversation</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-full text-[#111113] hover:bg-[#111113]/5 transition-colors"
+            className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-[#F5F3EE] hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6A3D]"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-        </div>
+        </nav>
+      </header>
 
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="md:hidden overflow-hidden border-t border-[#111113]/10"
-            >
-              <div className="px-4 py-4 space-y-1">
-                {NAV_ITEMS.map((item) => {
-                  const isActive =
-                    item.to === '/'
-                      ? location.pathname === '/'
-                      : location.pathname.startsWith(item.to);
-                  return (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-[#111113] text-[#F4F2ED]'
-                          : 'text-[#585650] hover:text-[#111113] hover:bg-[#111113]/5'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D29]" />}
-                    </NavLink>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-    </header>
+      {/* Full-screen mobile menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 bg-[#0B0D17] text-[#F5F3EE] flex flex-col justify-between px-6 pt-28 pb-10 md:hidden"
+          >
+            <nav aria-label="Mobile Navigation" className="space-y-2">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.to === '/'
+                    ? location.pathname === '/'
+                    : location.pathname.startsWith(item.to);
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={`min-h-[52px] flex items-center justify-between px-4 rounded-2xl font-display text-3xl font-bold transition-colors ${
+                      isActive ? 'text-[#FF6A3D]' : 'text-[#F5F3EE] hover:text-[#FF6A3D]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </nav>
+
+            <div className="space-y-4">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6A3D] text-[#0B0D17] text-base font-bold"
+              >
+                <span>Start a Conversation</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
