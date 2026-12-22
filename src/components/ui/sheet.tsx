@@ -16,7 +16,7 @@ export const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed inset-y-0 right-0 z-50 w-full max-w-sm border-l border-[#D9DEE8]/12 bg-[#05070D] p-6 text-[#F3F5FA] shadow-2xl focus:outline-none',
+        'fixed inset-y-0 right-0 z-50 w-full max-w-sm border-l border-[var(--rule)] bg-[var(--paper)] p-6 text-[var(--ink)] shadow-2xl focus:outline-none',
         className
       )}
       {...props}
@@ -24,7 +24,7 @@ export const SheetContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close menu"
-        className="absolute right-4 top-4 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-[#8E97AD] hover:text-[#F3F5FA]"
+        className="absolute right-4 top-4 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-[var(--stone)] hover:text-[var(--ink)]"
       >
         <X className="h-5 w-5" />
       </DialogPrimitive.Close>

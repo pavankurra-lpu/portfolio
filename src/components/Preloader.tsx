@@ -9,52 +9,57 @@ export function Preloader({ onComplete }: PreloaderProps) {
   const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(true);
 
+  const dismiss = () => {
+    setVisible(false);
+    setTimeout(onComplete, 250);
+  };
+
   useEffect(() => {
-    const seen = sessionStorage.getItem('kp_chrome_preloader');
+    const seen = sessionStorage.getItem('kp_core_preloader');
     if (prefersReduced || seen) {
       setVisible(false);
       onComplete();
       return;
     }
 
-    sessionStorage.setItem('kp_chrome_preloader', '1');
-    const timer = setTimeout(() => {
-      setVisible(false);
-      setTimeout(onComplete, 350);
-    }, 800);
+    sessionStorage.setItem('kp_core_preloader', '1');
+    const timer = setTimeout(dismiss, 850);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') dismiss();
+    };
+    window.addEventListener('keydown', onKey);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [prefersReduced, onComplete]);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-          exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-          transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-[#05070D] text-[#F3F5FA] flex items-center justify-center px-6"
-          aria-hidden="true"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35 }}
+          className="fixed inset-0 z-[100] bg-[var(--paper)] text-[var(--ink)] flex flex-col items-center justify-center px-6"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="text-center space-y-3"
-          >
-            <p className="font-display text-3xl sm:text-5xl font-bold text-[#F3F5FA]">
-              Kurra Pavan
-            </p>
-            <div className="mx-auto w-28 h-[2px] bg-[#101624] overflow-hidden rounded-full">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                style={{ originX: 0 }}
-                className="h-full bg-[#FFB224]"
-              />
+          <div className="text-center space-y-4">
+            <p className="font-display text-3xl sm:text-5xl font-semibold">Kurra Pavan</p>
+            <div className="mx-auto flex w-40 h-2 overflow-hidden rounded-full">
+              <span className="flex-1 bg-[#B9785A]" />
+              <span className="flex-1 bg-[#56636B]" />
+              <span className="flex-1 bg-[#D8C3A0]" />
+              <span className="flex-1 bg-[#A8641E]" />
             </div>
-          </motion.div>
+            <button
+              type="button"
+              onClick={dismiss}
+              className="text-xs text-[var(--stone)] hover:text-[var(--ink)] underline underline-offset-4"
+            >
+              Skip
+            </button>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

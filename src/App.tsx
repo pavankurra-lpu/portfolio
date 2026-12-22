@@ -4,8 +4,9 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { Preloader } from '@/components/Preloader';
-import { CustomCursor } from '@/components/CustomCursor';
+import { CoreSampleColumn } from '@/components/CoreSampleColumn';
 import { FloatingNav } from '@/components/nav/FloatingNav';
 import { MobileDock } from '@/components/nav/MobileDock';
 import { Footer } from '@/components/Footer';
@@ -16,14 +17,13 @@ const ProjectCaseStudyPage = lazy(() =>
   import('@/pages/ProjectCaseStudyPage').then((m) => ({ default: m.ProjectCaseStudyPage }))
 );
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const SkillsPage = lazy(() => import('@/pages/SkillsPage').then((m) => ({ default: m.SkillsPage })));
 const ExperiencePage = lazy(() =>
   import('@/pages/ExperiencePage').then((m) => ({ default: m.ExperiencePage }))
 );
 const ContactPage = lazy(() =>
   import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
-
-const SkillsPage = lazy(() => import('@/pages/SkillsPage').then((m) => ({ default: m.SkillsPage })));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +32,7 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait">
-      <Suspense fallback={<div className="min-h-screen bg-[#05070D]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[var(--paper)]" />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
@@ -52,10 +52,12 @@ export function App() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isTouch || reduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       smoothWheel: true,
     });
 
@@ -75,20 +77,22 @@ export function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        {!loaded && <Preloader onComplete={() => setLoaded(true)} />}
-        <CustomCursor />
-        <div className="min-h-screen flex flex-col bg-[#05070D] text-[#F3F5FA] film-grain overflow-x-clip">
-          <FloatingNav />
-          <MobileDock />
-          <main className="flex-1">
-            <AnimatedRoutes />
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          {!loaded && <Preloader onComplete={() => setLoaded(true)} />}
+          <div className="min-h-screen flex flex-col bg-[var(--paper)] text-[var(--ink)] paper-grain overflow-x-clip">
+            <FloatingNav />
+            <CoreSampleColumn />
+            <MobileDock />
+            <main className="flex-1">
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+          </div>
+        </BrowserRouter>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }
 
