@@ -24,9 +24,6 @@ export function Footer() {
           <Link to="/about" className="hover:text-[var(--ink)] transition-colors">
             About
           </Link>
-          <Link to="/skills" className="hover:text-[var(--ink)] transition-colors">
-            Skills
-          </Link>
           <Link to="/experience" className="hover:text-[var(--ink)] transition-colors">
             Experience
           </Link>

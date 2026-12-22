@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ExternalLink, AlertTriangle, Check } from 'lucide-react';
 import { PROJECTS } from '@/data/portfolioData';
@@ -6,15 +6,63 @@ import { StrataWipe } from '@/components/StrataWipe';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { DrillCoreDiagram, SmartDustbinDiagram } from '@/components/ProjectDiagrams';
 
+const StageCanvas = lazy(() =>
+  import('@/components/three/StageCanvas').then((m) => ({ default: m.StageCanvas }))
+);
+const DrillCoreModel = lazy(() =>
+  import('@/components/three/DrillCoreModel').then((m) => ({ default: m.DrillCoreModel }))
+);
+const SmartDustbinModel = lazy(() =>
+  import('@/components/three/SmartDustbinModel').then((m) => ({ default: m.SmartDustbinModel }))
+);
+const ClientDevicesModel = lazy(() =>
+  import('@/components/three/ClientDevicesModel').then((m) => ({ default: m.ClientDevicesModel }))
+);
+const SnhopHighwayModel = lazy(() =>
+  import('@/components/three/SnhopHighwayModel').then((m) => ({ default: m.SnhopHighwayModel }))
+);
+
 export function ProjectCaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
   const [galleryImg, setGalleryImg] = useState<{ src: string; alt: string } | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [slug]);
 
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   if (index === -1) return <Navigate to="/work" replace />;
 
   const project = PROJECTS[index];
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
+
+  const has3DStage =
+    project.slug === 'drill-core-lithology' ||
+    project.slug === 'smart-dustbin' ||
+    project.slug === 'snhop' ||
+    (project.type === 'client' && project.desktopImage && project.mobileImage);
+
+  const staticDiagramOrImage =
+    project.desktopImage ? (
+      <img
+        src={project.desktopImage}
+        alt={project.title}
+        width={1440}
+        height={900}
+        className="w-full h-full object-cover rounded-xl"
+      />
+    ) : project.slug === 'drill-core-lithology' ? (
+      <DrillCoreDiagram />
+    ) : (
+      <SmartDustbinDiagram />
+    );
 
   return (
     <StrataWipe title={`${project.shortTitle} — Kurra Pavan`} description={project.intro}>
@@ -31,7 +79,7 @@ export function ProjectCaseStudyPage() {
             <span className="text-xs font-semibold text-[var(--ochre)]">{project.status}</span>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-5 contour-backdrop">
             <p className="text-sm text-[var(--stone)]">
               {project.category}
               {project.location ? ` • ${project.location}` : ''}
@@ -66,7 +114,44 @@ export function ProjectCaseStudyPage() {
             </div>
           )}
 
-          {project.desktopImage ? (
+          {/* Dedicated single WebGL 3D Stage for the project (with static fallback) */}
+          {has3DStage ? (
+            <div className="surface-sandstone rounded-2xl border border-[var(--rule)] p-4 sm:p-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--stone)]">
+                <span className="font-semibold text-[var(--ochre)]">
+                  {project.slug === 'snhop'
+                    ? 'Interactive simulation preview — Stylized highway & toll gate'
+                    : project.slug === 'drill-core-lithology'
+                      ? 'Interactive 3D rock core — Layers separate as you scroll'
+                      : project.slug === 'smart-dustbin'
+                        ? 'Interactive 3D sensor bin — Hover to open lid & raise fill level'
+                        : 'Interactive 3D device showcase — Laptop & phone open on scroll'}
+                </span>
+              </div>
+              <Suspense fallback={staticDiagramOrImage}>
+                <StageCanvas
+                  className="w-full h-72 sm:h-96"
+                  cameraPosition={[0, 0.35, 4.4]}
+                  fov={40}
+                  ariaLabel={`${project.title} 3D model`}
+                  fallback={staticDiagramOrImage}
+                >
+                  {project.slug === 'drill-core-lithology' && (
+                    <DrillCoreModel separation={scrollProgress} />
+                  )}
+                  {project.slug === 'smart-dustbin' && <SmartDustbinModel />}
+                  {project.slug === 'snhop' && <SnhopHighwayModel />}
+                  {project.type === 'client' && project.desktopImage && project.mobileImage && (
+                    <ClientDevicesModel
+                      desktopTextureUrl={project.desktopImage}
+                      mobileTextureUrl={project.mobileImage}
+                      openProgress={Math.min(1, 0.4 + scrollProgress * 1.4)}
+                    />
+                  )}
+                </StageCanvas>
+              </Suspense>
+            </div>
+          ) : project.desktopImage ? (
             <button
               type="button"
               onClick={() =>
@@ -82,10 +167,30 @@ export function ProjectCaseStudyPage() {
                 className="w-full object-cover"
               />
             </button>
-          ) : project.slug === 'drill-core-lithology' ? (
-            <DrillCoreDiagram />
-          ) : (
-            <SmartDustbinDiagram />
+          ) : null}
+
+          {/* Also keep full-resolution clickable desktop preview for client/snhop */}
+          {has3DStage && project.desktopImage && (
+            <button
+              type="button"
+              onClick={() =>
+                setGalleryImg({ src: project.desktopImage!, alt: project.title })
+              }
+              className="w-full block overflow-hidden rounded-xl border border-[var(--rule)] screenshot-shadow cursor-zoom-in"
+            >
+              <img
+                src={project.desktopImage}
+                alt={project.title}
+                width={1440}
+                height={900}
+                className="w-full object-cover"
+              />
+            </button>
+          )}
+
+          {/* Keep architecture SVG diagram on Drill Core & Smart Dustbin */}
+          {!project.desktopImage && (
+            project.slug === 'drill-core-lithology' ? <DrillCoreDiagram /> : <SmartDustbinDiagram />
           )}
 
           <div className="grid md:grid-cols-2 gap-8 border-t border-[var(--rule)] pt-10">

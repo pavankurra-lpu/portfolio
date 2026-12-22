@@ -63,6 +63,38 @@
   box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(0, 0, 0, 0.4);
 }
 
+/* Sandstone and slate surface textures for section breaks */
+.surface-sandstone {
+  background-color: var(--paper-alt);
+  background-image: radial-gradient(rgba(168, 100, 30, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(185, 120, 90, 0.05) 1px, transparent 0);
+  background-size: 22px 22px, 37px 37px;
+  background-position: 0 0, 11px 14px;
+}
+
+.surface-slate {
+  background-color: var(--paper-alt);
+  background-image: linear-gradient(
+      135deg,
+      rgba(86, 99, 107, 0.05) 25%,
+      transparent 25%
+    ),
+    linear-gradient(225deg, rgba(86, 99, 107, 0.04) 25%, transparent 25%);
+  background-size: 32px 32px;
+}
+
+/* Subtle topographic contour lines behind headings */
+.contour-backdrop {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220' viewBox='0 0 420 220' fill='none'%3E%3Cpath d='M-20 140C60 95 140 175 230 120C310 70 365 110 440 85' stroke='%23A8641E' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M-20 170C75 125 150 205 250 145C330 95 385 135 440 115' stroke='%236F675E' stroke-opacity='0.12' stroke-width='1'/%3E%3Cpath d='M-20 105C45 65 125 140 210 90C290 42 350 75 440 52' stroke='%23B9785A' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right top;
+}
+
+/* Layered torn strata edge */
+.strata-edge-top {
+  clip-path: polygon(0 12px, 14% 2px, 32% 10px, 51% 0px, 68% 9px, 86% 2px, 100% 10px, 100% 100%, 0 100%);
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);

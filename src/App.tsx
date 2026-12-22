@@ -17,12 +17,14 @@ const ProjectCaseStudyPage = lazy(() =>
   import('@/pages/ProjectCaseStudyPage').then((m) => ({ default: m.ProjectCaseStudyPage }))
 );
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const SkillsPage = lazy(() => import('@/pages/SkillsPage').then((m) => ({ default: m.SkillsPage })));
 const ExperiencePage = lazy(() =>
   import('@/pages/ExperiencePage').then((m) => ({ default: m.ExperiencePage }))
 );
 const ContactPage = lazy(() =>
   import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,10 +40,10 @@ function AnimatedRoutes() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:slug" element={<ProjectCaseStudyPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/skills" element={<Navigate to="/about#skills" replace />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
     </AnimatePresence>

@@ -1,80 +1,179 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Copy, Check, Download, AlertTriangle } from 'lucide-react';
-import {
-  CLIENT_PROJECTS,
-  PERSONAL_INFO,
-  PERSONAL_PROJECTS,
-} from '@/data/portfolioData';
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
+import { PERSONAL_INFO, PROJECTS } from '@/data/portfolioData';
 import { StrataWipe } from '@/components/StrataWipe';
-import { MagneticButton } from '@/components/MagneticButton';
 import { TiltedPreviewCard } from '@/components/TiltedPreviewCard';
-import { DrillCoreDiagram, SmartDustbinDiagram } from '@/components/ProjectDiagrams';
-import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { ChipStage } from '@/components/three/ChipStage';
 
-gsap.registerPlugin(ScrollTrigger);
+const CLIENT_PROJECTS = PROJECTS.filter((p) => p.type === 'client');
+
+function MagneticButton({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const prefersReduced = useReducedMotion();
+
+  const onMove = (e: React.MouseEvent) => {
+    if (prefersReduced || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+    setPos({ x, y });
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={() => setPos({ x: 0, y: 0 })}
+      animate={{ x: pos.x, y: pos.y }}
+      transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+      className="inline-block"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function WorkDoorScene() {
+  const prefersReduced = useReducedMotion();
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-28 w-full rounded-xl bg-[var(--paper)] border border-[var(--rule)] overflow-hidden p-3 flex items-center justify-center"
+    >
+      <motion.div
+        animate={prefersReduced ? undefined : { y: [0, -4, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="w-3/4 h-16 rounded-md border border-[var(--rule)] bg-[var(--sand)]/40 -rotate-3 translate-x-2"
+      />
+      <motion.div
+        animate={prefersReduced ? undefined : { y: [0, 3, 0] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute w-3/4 h-16 rounded-md border border-[var(--ochre)]/40 bg-[var(--paper-alt)] rotate-2 -translate-x-2 flex items-center justify-between px-3"
+      >
+        <span className="h-2 w-12 rounded-full bg-[var(--ink)]/70" />
+        <span className="h-3 w-3 rounded-full bg-[var(--ochre)]" />
+      </motion.div>
+    </div>
+  );
+}
+
+function AboutDoorScene() {
+  const prefersReduced = useReducedMotion();
+  const layers = [
+    { color: 'var(--clay)', width: '78%' },
+    { color: 'var(--sand)', width: '92%' },
+    { color: 'var(--slate)', width: '64%' },
+    { color: 'var(--ochre)', width: '85%' },
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="h-28 w-full rounded-xl bg-[var(--paper)] border border-[var(--rule)] overflow-hidden p-4 flex flex-col justify-center gap-2"
+    >
+      {layers.map((layer, idx) => (
+        <motion.div
+          key={layer.color}
+          animate={prefersReduced ? undefined : { scaleX: [0.92, 1, 0.92] }}
+          transition={{ duration: 3 + idx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ width: layer.width, backgroundColor: layer.color, transformOrigin: 'left' }}
+          className="h-3 rounded-full opacity-80"
+        />
+      ))}
+    </div>
+  );
+}
+
+function ExperienceDoorScene() {
+  const prefersReduced = useReducedMotion();
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-28 w-full rounded-xl bg-[var(--paper)] border border-[var(--rule)] overflow-hidden px-5 flex items-center"
+    >
+      <div className="relative w-full h-[2px] bg-[var(--rule)]">
+        <motion.div
+          animate={prefersReduced ? undefined : { scaleX: [0.2, 1, 0.2] }}
+          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: 'left' }}
+          className="absolute inset-0 bg-[var(--ochre)]"
+        />
+        <span className="absolute left-0 -top-[5px] w-3 h-3 rounded-full bg-[var(--ink)]" />
+        <span className="absolute left-1/2 -top-[5px] w-3 h-3 rounded-full bg-[var(--clay)]" />
+        <span className="absolute right-0 -top-[5px] w-3 h-3 rounded-full bg-[var(--ochre)]" />
+      </div>
+    </div>
+  );
+}
 
 export function HomePage() {
   const prefersReduced = useReducedMotion();
-  const clientStageRef = useRef<HTMLElement>(null);
-  const [activeClientIdx, setActiveClientIdx] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const layer1Ref = useRef<HTMLDivElement>(null);
+  const layer2Ref = useRef<HTMLDivElement>(null);
 
-  // Pinned screenshot stage for the two client projects on desktop (no scroll hijacking on touch)
+  const headlineLines = ['Building digital', 'experiences through', 'code and creativity'];
+
+  // Signature Home scroll effect: rock layers move at different speeds as visitor digs down
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    if (prefersReduced || isTouch || !heroRef.current) return;
+
     const ctx = gsap.context(() => {
-      mm.add('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-        if (!clientStageRef.current) return;
-        ScrollTrigger.create({
-          trigger: clientStageRef.current,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: true,
-          onUpdate: (self) => {
-            setActiveClientIdx(self.progress < 0.5 ? 0 : 1);
+      if (layer1Ref.current) {
+        gsap.to(layer1Ref.current, {
+          y: -28,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
           },
         });
-      });
-    }, clientStageRef);
+      }
+      if (layer2Ref.current) {
+        gsap.to(layer2Ref.current, {
+          y: 22,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    }, heroRef);
 
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, []);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(PERSONAL_INFO.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${PERSONAL_INFO.email}`;
-    }
-  };
-
-  const headlineLines = [
-    'Building digital',
-    'experiences through',
-    'code and creativity',
-  ];
-
-  const activeClient = CLIENT_PROJECTS[activeClientIdx] ?? CLIENT_PROJECTS[0];
+    return () => ctx.revert();
+  }, [prefersReduced]);
 
   return (
     <StrataWipe
-      title="Kurra Pavan — Software Developer & Frontend Engineer"
+      title="Kurra Pavan — Software Developer"
       description={PERSONAL_INFO.description}
     >
-      {/* 1. HERO (12-column grid, left-aligned, orchestrated < 1.2s entrance) */}
-      <section className="pt-16 md:pt-20 pb-20 md:pb-24 px-4 sm:px-8">
-        <div className="mx-auto max-w-6xl grid grid-cols-12 gap-y-8 lg:gap-x-8">
-          <div className="col-span-12 lg:col-span-10 space-y-5 md:space-y-8">
+      {/* 1. HERO (Trailer: name, headline, one line, two buttons, 3D mascot Chip) */}
+      <section ref={heroRef} className="relative pt-16 md:pt-20 pb-20 md:pb-24 px-4 sm:px-8 overflow-hidden">
+        {/* Parallax rock strata accents */}
+        <div
+          ref={layer1Ref}
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-6 inset-x-0 h-14 bg-[var(--sand)]/25 -skew-y-1"
+        />
+        <div
+          ref={layer2Ref}
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-10 inset-x-0 h-10 bg-[var(--clay)]/15 skew-y-1"
+        />
+
+        <div className="mx-auto max-w-6xl grid grid-cols-12 gap-y-10 lg:gap-x-8 items-center contour-backdrop">
+          <div className="col-span-12 lg:col-span-8 space-y-5 md:space-y-8 relative z-10">
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -107,7 +206,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.45 }}
-              className="text-lg text-[var(--stone)] max-w-[62ch] leading-relaxed"
+              className="text-lg text-[var(--stone)] max-w-[58ch] leading-relaxed"
             >
               Computer Science student at Lovely Professional University building web apps, client
               storefronts, machine learning pipelines, and interactive simulations.
@@ -140,99 +239,24 @@ export function HomePage() {
               </a>
             </motion.div>
           </div>
-        </div>
-      </section>
 
-      {/* 2. CLIENT WORK (Pinned Screenshot Stage on Desktop) */}
-      <section
-        ref={clientStageRef}
-        id={`project-${activeClient.slug}`}
-        className="border-t border-[var(--rule)] py-20 px-4 sm:px-8 bg-[var(--paper-alt)]"
-      >
-        <div className="mx-auto max-w-6xl grid grid-cols-12 gap-y-10 lg:gap-x-10 items-center">
-          <div className="col-span-12 lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-3">
-              {CLIENT_PROJECTS.map((proj, idx) => (
-                <button
-                  key={proj.slug}
-                  type="button"
-                  onClick={() => setActiveClientIdx(idx)}
-                  className={`min-h-[38px] px-4 rounded-full text-xs font-semibold transition-colors ${
-                    activeClientIdx === idx
-                      ? 'bg-[var(--ochre)] text-[var(--ochre-ink)]'
-                      : 'border border-[var(--rule)] text-[var(--stone)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {proj.shortTitle}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-3">
-              <p className="text-xs font-semibold text-[var(--ochre)]">
-                Client work — {activeClient.status}
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-                {activeClient.title}
-              </h2>
-              {activeClient.location && (
-                <p className="text-sm text-[var(--stone)]">{activeClient.location}</p>
-              )}
-              <p className="text-base text-[var(--stone)] max-w-[55ch] leading-relaxed">
-                {activeClient.intro}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                to={`/work/${activeClient.slug}`}
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full bg-[var(--ink)] hover:bg-[var(--ochre)] text-[var(--paper)] text-xs font-semibold transition-colors"
-              >
-                <span>Read case study</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              {activeClient.liveUrl && (
-                <a
-                  href={activeClient.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)] hover:text-[var(--ochre)] transition-colors"
-                >
-                  <span>Visit live site</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div className="col-span-12 lg:col-span-7">
-            <TiltedPreviewCard>
-              <Link
-                to={`/work/${activeClient.slug}`}
-                className="block group overflow-hidden rounded-xl border border-[var(--rule)] bg-[var(--paper)] screenshot-shadow"
-              >
-                {activeClient.desktopImage && (
-                  <img
-                    src={activeClient.desktopImage}
-                    alt={activeClient.title}
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    className="w-full aspect-[16/10] object-cover object-top transition-all duration-[2200ms] ease-in-out group-hover:object-bottom"
-                  />
-                )}
-              </Link>
-            </TiltedPreviewCard>
+          {/* 3D Mascot Chip — floats beside headline on desktop, cleanly below buttons on mobile */}
+          <div className="col-span-12 lg:col-span-4 flex flex-col items-center justify-center relative z-10">
+            <ChipStage
+              mode="hero"
+              label="Click Chip to hop"
+              className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 cursor-pointer"
+            />
           </div>
         </div>
       </section>
 
-      {/* 3. PERSONAL PROJECTS (Thin Rules, Varied Asymmetric Compositions) */}
-      <section className="border-t border-[var(--rule)] py-24 px-4 sm:px-8">
-        <div className="mx-auto max-w-6xl space-y-16">
+      {/* 2. TWO CLIENT PROJECTS (Sandstone surface + torn strata edge) */}
+      <section className="surface-sandstone strata-edge-top border-t border-[var(--rule)] py-20 px-4 sm:px-8">
+        <div className="mx-auto max-w-6xl space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[var(--ink)]">
-              Personal projects
+              Client work
             </h2>
             <Link
               to="/work"
@@ -243,94 +267,48 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="divide-y divide-[var(--rule)] border-t border-[var(--rule)]">
-            {PERSONAL_PROJECTS.map((project, idx) => (
-              <article
-                key={project.slug}
-                id={`project-${project.slug}`}
-                className="py-12 grid grid-cols-12 gap-y-8 lg:gap-x-10 items-center"
-              >
-                <div
-                  className={`col-span-12 lg:col-span-7 ${
-                    idx % 2 === 1 ? 'lg:order-2' : ''
-                  }`}
-                >
-                  {project.desktopImage ? (
-                    <TiltedPreviewCard>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {CLIENT_PROJECTS.map((project) => (
+              <article key={project.slug} id={`project-${project.slug}`} className="space-y-4">
+                <TiltedPreviewCard>
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="block group overflow-hidden rounded-xl border border-[var(--rule)] bg-[var(--paper)] screenshot-shadow"
+                  >
+                    {project.desktopImage && (
+                      <img
+                        src={project.desktopImage}
+                        alt={project.title}
+                        width={1440}
+                        height={900}
+                        loading="lazy"
+                        className="w-full aspect-[16/10] object-cover object-top transition-all duration-[2000ms] ease-in-out group-hover:object-bottom"
+                      />
+                    )}
+                  </Link>
+                </TiltedPreviewCard>
+
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-display text-2xl font-semibold text-[var(--ink)]">
                       <Link
                         to={`/work/${project.slug}`}
-                        className="block group overflow-hidden rounded-xl border border-[var(--rule)] screenshot-shadow"
+                        className="hover:text-[var(--ochre)] transition-colors"
                       >
-                        <img
-                          src={project.desktopImage}
-                          alt={project.title}
-                          width={1440}
-                          height={900}
-                          loading="lazy"
-                          className="w-full aspect-[16/10] object-cover object-top transition-all duration-[2000ms] ease-in-out group-hover:object-bottom"
-                        />
+                        {project.title}
                       </Link>
-                    </TiltedPreviewCard>
-                  ) : project.slug === 'drill-core-lithology' ? (
-                    <DrillCoreDiagram />
-                  ) : (
-                    <SmartDustbinDiagram />
-                  )}
-                </div>
-
-                <div
-                  className={`col-span-12 lg:col-span-5 space-y-4 ${
-                    idx % 2 === 1 ? 'lg:order-1' : ''
-                  }`}
-                >
-                  <p className="text-xs font-semibold text-[var(--ochre)]">
-                    {project.category} — {project.status}
-                  </p>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)]">
-                    {project.title}
-                  </h3>
-                  <p className="text-base text-[var(--stone)] max-w-[50ch] leading-relaxed">
-                    {project.intro}
-                  </p>
-
-                  {project.disclaimer && (
-                    <div className="flex items-start gap-2 text-xs text-[var(--stone)]">
-                      <AlertTriangle className="w-4 h-4 text-[var(--ochre)] shrink-0 mt-0.5" />
-                      <p>{project.disclaimer}</p>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {project.techStack.slice(0, 5).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-full bg-[var(--paper-alt)] text-xs text-[var(--ink)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    </h3>
                     <Link
                       to={`/work/${project.slug}`}
-                      className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink)] hover:text-[var(--ochre)] transition-colors"
+                      aria-label={`Read ${project.title} case study`}
+                      className="text-[var(--ochre)] hover:text-[var(--ink)] transition-colors"
                     >
-                      <span>Case study</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight className="w-5 h-5" />
                     </Link>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="min-h-[44px] inline-flex items-center gap-1 text-sm text-[var(--stone)] hover:text-[var(--ink)] transition-colors"
-                      >
-                        <span>Live demo</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
                   </div>
+                  <p className="text-sm text-[var(--stone)] leading-relaxed max-w-[54ch]">
+                    {project.intro}
+                  </p>
                 </div>
               </article>
             ))}
@@ -338,83 +316,78 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. SHORT ABOUT */}
-      <section className="border-t border-[var(--rule)] py-20 px-4 sm:px-8 bg-[var(--paper-alt)]">
-        <div className="mx-auto max-w-6xl grid grid-cols-12 gap-y-6 lg:gap-x-10 items-start">
-          <div className="col-span-12 lg:col-span-4">
-            <h2 className="font-display text-3xl font-semibold text-[var(--ink)]">About</h2>
-          </div>
-          <div className="col-span-12 lg:col-span-8 space-y-5">
-            <p className="text-lg text-[var(--stone)] max-w-[64ch] leading-relaxed">
-              I am pursuing my B.Tech in Computer Science and Engineering at Lovely Professional
-              University (2023–2027), alongside summer training at Lovely Infotech, a Business
-              Development Executive internship at Learners Track, and NSS volunteering.
-            </p>
-            <div className="flex flex-wrap gap-6">
-              <Link
-                to="/about"
-                className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ochre)] hover:text-[var(--ink)] transition-colors"
-              >
-                <span>About &amp; skills</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/experience"
-                className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink)] hover:text-[var(--ochre)] transition-colors"
-              >
-                <span>Experience &amp; certificates</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+      {/* 3. THREE DOORS: Work, About, Experience */}
+      <section className="border-t border-[var(--rule)] py-20 px-4 sm:px-8">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8">
+          <Link
+            to="/work"
+            className="group rounded-2xl border border-[var(--rule)] bg-[var(--paper-alt)] p-6 space-y-5 hover:border-[var(--ochre)] transition-colors"
+          >
+            <WorkDoorScene />
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-2xl font-semibold text-[var(--ink)] group-hover:text-[var(--ochre)] transition-colors">
+                  Work
+                </h2>
+                <ArrowRight className="w-4 h-4 text-[var(--stone)] group-hover:translate-x-1 transition-transform" />
+              </div>
+              <p className="text-sm text-[var(--stone)]">
+                Storefronts, simulations, ML pipelines, and sensor builds.
+              </p>
             </div>
-          </div>
+          </Link>
+
+          <Link
+            to="/about"
+            className="group rounded-2xl border border-[var(--rule)] bg-[var(--paper-alt)] p-6 space-y-5 hover:border-[var(--ochre)] transition-colors"
+          >
+            <AboutDoorScene />
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-2xl font-semibold text-[var(--ink)] group-hover:text-[var(--ochre)] transition-colors">
+                  About
+                </h2>
+                <ArrowRight className="w-4 h-4 text-[var(--stone)] group-hover:translate-x-1 transition-transform" />
+              </div>
+              <p className="text-sm text-[var(--stone)]">
+                Computer Science at LPU and the skills behind each project.
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            to="/experience"
+            className="group rounded-2xl border border-[var(--rule)] bg-[var(--paper-alt)] p-6 space-y-5 hover:border-[var(--ochre)] transition-colors"
+          >
+            <ExperienceDoorScene />
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-2xl font-semibold text-[var(--ink)] group-hover:text-[var(--ochre)] transition-colors">
+                  Experience
+                </h2>
+                <ArrowRight className="w-4 h-4 text-[var(--stone)] group-hover:translate-x-1 transition-transform" />
+              </div>
+              <p className="text-sm text-[var(--stone)]">
+                Training, internships, volunteering, and certifications.
+              </p>
+            </div>
+          </Link>
         </div>
       </section>
 
-      {/* 5. CONTACT */}
-      <section className="border-t border-[var(--rule)] py-24 px-4 sm:px-8">
-        <div className="mx-auto max-w-6xl grid grid-cols-12 gap-y-8 lg:gap-x-10 items-end">
-          <div className="col-span-12 lg:col-span-7 space-y-4">
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[var(--ink)]">
-              Get in touch
-            </h2>
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="block font-display text-2xl sm:text-4xl font-semibold text-[var(--ochre)] hover:text-[var(--ink)] transition-colors break-words"
-            >
-              {PERSONAL_INFO.email}
-            </a>
-          </div>
-
-          <div className="col-span-12 lg:col-span-5 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full border border-[var(--rule)] hover:border-[var(--ink)] text-sm font-medium text-[var(--ink)] transition-colors"
-            >
-              {copied ? <Check className="w-4 h-4 text-[var(--ochre)]" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? 'Copied' : 'Copy email'}</span>
-            </button>
-
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)] hover:text-[var(--ochre)] transition-colors"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={PERSONAL_INFO.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink)] hover:text-[var(--ochre)] transition-colors"
-            >
-              <GithubIcon className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-          </div>
+      {/* 4. ONE-LINE CONTACT INVITATION */}
+      <section className="surface-slate border-t border-[var(--rule)] py-14 px-4 sm:px-8">
+        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink)]">
+            Have a project or role in mind? Let&apos;s talk.
+          </p>
+          <Link
+            to="/contact"
+            className="min-h-[44px] inline-flex items-center gap-2 text-base font-semibold text-[var(--ochre)] hover:text-[var(--ink)] transition-colors shrink-0"
+          >
+            <span>Go to contact</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </StrataWipe>

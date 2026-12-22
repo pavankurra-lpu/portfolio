@@ -74,14 +74,6 @@ export function MobileDock() {
               <nav aria-label="Additional Links" className="space-y-2">
                 <SheetClose asChild>
                   <NavLink
-                    to="/skills"
-                    className="min-h-[48px] flex items-center px-3 rounded-lg text-lg font-medium text-[var(--ink)] hover:bg-[var(--paper-alt)]"
-                  >
-                    Skills Index
-                  </NavLink>
-                </SheetClose>
-                <SheetClose asChild>
-                  <NavLink
                     to="/experience"
                     className="min-h-[48px] flex items-center px-3 rounded-lg text-lg font-medium text-[var(--ink)] hover:bg-[var(--paper-alt)]"
                   >
