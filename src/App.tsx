@@ -29,7 +29,7 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait">
-      <Suspense fallback={<div className="min-h-screen bg-[#0B0D17]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#07080A]" />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -79,7 +79,7 @@ export function App() {
       <BrowserRouter>
         {!loaded && <Preloader onComplete={() => setLoaded(true)} />}
         <CustomCursor />
-        <div className="min-h-screen flex flex-col bg-[#0B0D17] text-[#F5F3EE] overflow-x-clip">
+        <div className="min-h-screen flex flex-col bg-[#07080A] text-[#F4F5F7] overflow-x-clip">
           <Navbar />
           <main className="flex-1">
             <AnimatedRoutes />

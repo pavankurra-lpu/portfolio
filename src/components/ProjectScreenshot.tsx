@@ -18,14 +18,14 @@ export function ProjectScreenshot({
   return (
     <motion.div
       layoutId={layoutId}
-      className={`overflow-hidden rounded-xl bg-[#EAE6DE] ${className}`}
+      className={`overflow-hidden rounded-2xl bg-[#161922] border border-white/8 ${className}`}
     >
       <img
         src={src}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
     </motion.div>
   );

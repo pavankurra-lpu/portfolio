@@ -2,37 +2,60 @@
 
 @layer base {
   :root {
-    --color-ink: #0b0d17;
-    --color-offwhite: #f5f3ee;
-    --color-cobalt: #3d5afe;
-    --color-coral: #ff6a3d;
-    --color-wine: #3e0a16;
-    --color-gold: #d4af37;
+    color-scheme: dark;
+    --bg-base: #07080a;
+    --bg-surface: #0f1116;
+    --bg-elevated: #161922;
+    --text-primary: #f4f5f7;
+    --text-secondary: #9ca3af;
+    --accent: #f2643d;
+    --border-subtle: rgba(255, 255, 255, 0.08);
   }
 
   html {
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--color-ink);
-    color: var(--color-offwhite);
-    letter-spacing: 0em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    letter-spacing: 0em;
+    font-family: 'Space Grotesk', sans-serif;
   }
+}
+
+/* Subtle link underline */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0d17;
+  background: #07080a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272b3d;
+  background: #232734;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff6a3d;
+  background: #f2643d;
 }

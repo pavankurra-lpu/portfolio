@@ -3,20 +3,33 @@ import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Copy, Check } from 'lucide-react';
 import {
-  ALL_SKILLS,
+  ArrowRight,
+  ArrowUpRight,
+  Copy,
+  Check,
+  Code2,
+  Server,
+  Terminal,
+  Sparkles,
+  BrainCircuit,
+  Wrench,
+  FileText,
+} from 'lucide-react';
+import {
   CERTIFICATIONS,
   CLIENT_PROJECTS,
   EDUCATION_TIMELINE,
   EXPERIENCE_ITEM,
   PERSONAL_INFO,
   PERSONAL_PROJECTS,
+  SKILLS_GROUPED,
 } from '../data/portfolioData';
 import { PageTransition } from '../components/PageTransition';
 import { TextReveal } from '../components/TextReveal';
 import { MagneticButton } from '../components/MagneticButton';
 import { ProjectScreenshot } from '../components/ProjectScreenshot';
+import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 import { useSupports3D } from '../utils/deviceCapability';
 
 const Hero3DRing = lazy(() =>
@@ -31,8 +44,7 @@ const Contact3DObject = lazy(() =>
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ABOUT_STATEMENT =
-  'I am a Computer Science student at Lovely Professional University building practical digital products from client storefronts to interactive web applications with clean code and thoughtful motion';
+const SKILL_ICONS = [Code2, Server, Terminal, Sparkles, BrainCircuit, Wrench];
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -42,11 +54,7 @@ export function HomePage() {
   const [copied, setCopied] = useState(false);
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const aboutRef = useRef<HTMLElement>(null);
   const clientSectionRef = useRef<HTMLElement>(null);
-  const projectsSectionRef = useRef<HTMLElement>(null);
-  const projectsTrackRef = useRef<HTMLDivElement>(null);
-  const skillsBoxRef = useRef<HTMLDivElement>(null);
   const expLineRef = useRef<HTMLDivElement>(null);
 
   const mahi = CLIENT_PROJECTS[0];
@@ -61,29 +69,7 @@ export function HomePage() {
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      // Reduced-motion off: only animate when user allows motion
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // About: words light up as you scroll (starts at readable 0.28, never 0)
-        if (aboutRef.current) {
-          const words = aboutRef.current.querySelectorAll('.about-word');
-          gsap.fromTo(
-            words,
-            { opacity: 0.28 },
-            {
-              opacity: 1,
-              stagger: 0.06,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: aboutRef.current,
-                start: 'top 75%',
-                end: 'bottom 65%',
-                scrub: 0.4,
-              },
-            }
-          );
-        }
-
-        // Experience: path draws as you scroll
         if (expLineRef.current) {
           gsap.fromTo(
             expLineRef.current,
@@ -100,69 +86,17 @@ export function HomePage() {
             }
           );
         }
-
-        // Experience entries slide in from alternating sides
-        const expItems = gsap.utils.toArray<HTMLElement>('.exp-slide-item');
-        expItems.forEach((item, idx) => {
-          gsap.from(item, {
-            x: idx % 2 === 0 ? -36 : 36,
-            opacity: 0.85,
-            duration: 0.65,
-            ease: 'power3.out',
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 85%',
-            },
-          });
-        });
-
-        // Skills: tags drop and settle
-        const skillTags = gsap.utils.toArray<HTMLElement>('.skill-drop-tag');
-        if (skillTags.length) {
-          gsap.from(skillTags, {
-            y: -28,
-            opacity: 0.85,
-            stagger: 0.03,
-            duration: 0.55,
-            ease: 'bounce.out',
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: skillsBoxRef.current,
-              start: 'top 82%',
-            },
-          });
-        }
       });
 
-      // Desktop-only pinning & horizontal scroll
       mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         if (supports3D && clientSectionRef.current) {
           ScrollTrigger.create({
             trigger: clientSectionRef.current,
             start: 'top top',
-            end: '+=150%',
+            end: '+=135%',
             pin: true,
             scrub: true,
             onUpdate: (self) => setMahiProgress(self.progress),
-          });
-        }
-
-        if (projectsSectionRef.current && projectsTrackRef.current) {
-          const track = projectsTrackRef.current;
-          const getDistance = () => -(track.scrollWidth - window.innerWidth + 120);
-
-          gsap.to(track, {
-            x: getDistance,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: projectsSectionRef.current,
-              start: 'top top',
-              end: () => `+=${Math.max(800, track.scrollWidth - window.innerWidth)}`,
-              pin: true,
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
           });
         }
       });
@@ -189,40 +123,47 @@ export function HomePage() {
 
   return (
     <PageTransition
-      title="Kurra Pavan — 3D Studio Portfolio"
+      title="Kurra Pavan — Creative Developer Portfolio"
       description={PERSONAL_INFO.description}
-      curtainColor="#0B0D17"
     >
       <div ref={pageRef}>
-        {/* 1. HERO (Solid Ink #0B0D17) */}
-        <section className="relative min-h-screen bg-[#0B0D17] text-[#F5F3EE] pt-28 pb-16 px-4 sm:px-8 flex flex-col justify-between overflow-hidden">
+        {/* 1. HERO */}
+        <section className="relative min-h-screen bg-[#07080A] text-[#F4F5F7] pt-28 pb-14 px-4 sm:px-8 flex flex-col justify-between overflow-hidden">
           <div className="mx-auto max-w-6xl w-full grid lg:grid-cols-12 gap-10 items-center my-auto">
-            <div className="lg:col-span-6 space-y-8 relative z-10">
-              <TextReveal
-                text="I build digital products people enjoy using"
-                as="h1"
-                className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold text-[#F5F3EE] leading-[1.06]"
-              />
+            <div className="lg:col-span-6 space-y-7 relative z-10">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#161922] border border-white/10 text-xs text-[#9CA3AF]">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span>Available for Software Development Roles</span>
+              </div>
 
-              <p className="text-base sm:text-lg text-[#F5F3EE]/80 max-w-lg leading-relaxed">
-                Kurra Pavan — Computer Science graduate crafting client storefronts and interactive
-                web applications.
+              <div className="space-y-3">
+                <p className="text-sm font-medium text-[#F2643D]">{PERSONAL_INFO.name}</p>
+                <TextReveal
+                  text="Building Digital Products With Precision & Purpose"
+                  as="h1"
+                  className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F4F5F7] leading-[1.08]"
+                />
+              </div>
+
+              <p className="text-base sm:text-lg text-[#9CA3AF] max-w-lg leading-relaxed">
+                Computer Science student at Lovely Professional University crafting client
+                storefronts, interactive 3D interfaces, and practical web applications.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   to="/work"
-                  className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#FF6A3D] hover:bg-[#F5F3EE] text-[#0B0D17] text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#F2643D] hover:bg-white text-[#07080A] text-sm font-semibold transition-colors"
                 >
-                  <span>View work</span>
+                  <span>View My Work</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <Link
                   to="/contact"
-                  className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full border border-[#F5F3EE]/30 hover:border-[#F5F3EE] text-[#F5F3EE] text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6A3D]"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#161922] hover:bg-white/10 border border-white/12 text-[#F4F5F7] text-sm font-medium transition-colors"
                 >
-                  <span>Contact me</span>
+                  <span>Let&apos;s Connect</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -239,71 +180,92 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mx-auto max-w-6xl w-full pt-8 flex items-center justify-between text-xs text-[#F5F3EE]/60">
-            <span>{supports3D ? 'Drag or scroll to turn screens' : 'Scroll to explore'}</span>
-            <span>Click any screen to open</span>
+          <div className="mx-auto max-w-6xl w-full pt-8 flex items-center justify-between text-xs text-[#9CA3AF]">
+            <span>{supports3D ? 'Drag or scroll to explore 3D screens' : 'Scroll to explore'}</span>
+            <a href="#about" className="hover:text-white transition-colors">
+              Scroll down
+            </a>
           </div>
         </section>
 
-        {/* 2. ABOUT (Solid Off-White #F5F3EE) */}
-        <section ref={aboutRef} className="bg-[#F5F3EE] text-[#0B0D17] py-28 px-4 sm:px-8">
-          <div className="mx-auto max-w-5xl space-y-10">
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.15]">
-              {ABOUT_STATEMENT.split(' ').map((word, idx) => (
-                <span key={`${word}-${idx}`} className="about-word inline-block mr-[0.26em]">
-                  {word}
-                </span>
-              ))}
-            </h2>
+        {/* 2. ABOUT */}
+        <section id="about" className="bg-[#0F1116] text-[#F4F5F7] py-24 px-4 sm:px-8 border-t border-white/6">
+          <div className="mx-auto max-w-6xl grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 space-y-5">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold leading-tight">
+                Engineering clarity into every interface
+              </h2>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  to="/about"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full bg-[#161922] hover:bg-[#F2643D] hover:text-[#07080A] border border-white/10 text-sm font-medium transition-colors"
+                >
+                  <span>More About Me</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={PERSONAL_INFO.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full border border-white/10 hover:border-white/30 text-sm text-[#9CA3AF] hover:text-white transition-colors"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Resume</span>
+                </a>
+              </div>
+            </div>
 
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                to="/about"
-                className="min-h-[44px] inline-flex items-center gap-2 px-6 rounded-full bg-[#0B0D17] hover:bg-[#3D5AFE] text-[#F5F3EE] text-sm font-bold transition-colors"
-              >
-                <span>About me</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-[#0B0D17] hover:text-[#3D5AFE] transition-colors"
-              >
-                <span>Download resume</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#9CA3AF] leading-relaxed">
+              <p>
+                I&apos;m <strong className="text-white font-medium">Kurra Pavan</strong>, pursuing
+                my B.Tech in Computer Science and Engineering at{' '}
+                <strong className="text-white font-medium">
+                  Lovely Professional University (2023–2027)
+                </strong>
+                . My focus is building clean, responsive web applications that solve concrete
+                everyday problems.
+              </p>
+              <p>
+                From designing and developing a live boutique e-commerce storefront for{' '}
+                <strong className="text-white font-medium">MAHI Sarees and Dresses</strong> to
+                building highway operations simulations and centralized hospital outpatient portals, I
+                learn by shipping real products.
+              </p>
+              <p>
+                My goal is to join a product-focused engineering team where I can contribute strong
+                frontend fundamentals, thoughtful UI/UX execution, and continuous learning.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* 3. CLIENT WORK (Solid Wine #3E0A16 & Gold #D4AF37) */}
+        {/* 3. CLIENT WORK (MAHI 3D Showcase) */}
         <section
           ref={clientSectionRef}
-          className="min-h-screen bg-[#3E0A16] text-[#F5F3EE] py-20 px-4 sm:px-8 flex items-center"
+          className="min-h-screen bg-[#161922] text-[#F4F5F7] py-20 px-4 sm:px-8 flex items-center border-t border-white/6"
         >
           <div className="mx-auto max-w-6xl w-full grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="px-4 py-1.5 rounded-full bg-[#D4AF37] text-[#3E0A16] text-xs font-bold">
-                  Client work
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="px-3.5 py-1 rounded-full bg-[#F2643D]/15 text-[#F2643D] border border-[#F2643D]/30 text-xs font-semibold">
+                  Client Work
                 </span>
-                <span className="px-4 py-1.5 rounded-full bg-[#2A0710] text-[#D4AF37] text-xs font-semibold">
+                <span className="px-3.5 py-1 rounded-full bg-white/6 text-[#9CA3AF] text-xs font-medium">
                   {mahi.status}
                 </span>
               </div>
 
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#F5F3EE] leading-[1.08]">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold leading-tight">
                 {mahi.title}
               </h2>
 
-              <p className="text-sm sm:text-base text-[#D4AF37] font-medium">
+              <p className="text-sm text-[#D4AF37] font-medium">
                 Boutique in Guntur — {mahi.role}
               </p>
 
-              <p className="text-base text-[#F5F3EE]/85 leading-relaxed">
-                Boutique e-commerce site with product pages, cart, wishlist, checkout, WhatsApp
-                shopping and an owner admin panel.
+              <p className="text-base text-[#9CA3AF] leading-relaxed">
+                Boutique e-commerce storefront with collection and product pages, cart, wishlist,
+                checkout, WhatsApp shopping, and an owner-managed admin panel.
               </p>
 
               {supports3D && (
@@ -311,10 +273,10 @@ export function HomePage() {
                   {(['Home', 'Collection', 'Product page'] as const).map((label) => (
                     <span
                       key={label}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                         activeScreenLabel === label
-                          ? 'bg-[#D4AF37] text-[#3E0A16]'
-                          : 'bg-[#2A0710] text-[#F5F3EE]/70'
+                          ? 'bg-[#D4AF37] text-[#07080A] font-semibold'
+                          : 'bg-white/6 text-[#9CA3AF]'
                       }`}
                     >
                       {label}
@@ -323,12 +285,12 @@ export function HomePage() {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   to="/work/mahi"
-                  className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full bg-[#D4AF37] hover:bg-[#F5F3EE] text-[#3E0A16] text-sm font-bold transition-colors"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full bg-[#F2643D] hover:bg-white text-[#07080A] text-sm font-semibold transition-colors"
                 >
-                  <span>Open case study</span>
+                  <span>Explore Case Study</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
 
@@ -336,9 +298,9 @@ export function HomePage() {
                   href={mahi.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full border border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#F5F3EE] text-sm font-semibold transition-colors"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full border border-white/15 hover:border-white text-[#F4F5F7] text-sm font-medium transition-colors"
                 >
-                  <span>Visit live site</span>
+                  <span>Visit Live Site</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
@@ -356,188 +318,244 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 4. PERSONAL PROJECTS (Solid Electric Cobalt #3D5AFE) */}
-        <section
-          ref={projectsSectionRef}
-          className="bg-[#3D5AFE] text-[#F5F3EE] py-24 px-4 sm:px-8 overflow-hidden"
-        >
-          <div className="mx-auto max-w-6xl mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-display text-4xl sm:text-6xl font-extrabold">Personal projects</h2>
-            <Link
-              to="/work"
-              className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-[#F5F3EE] hover:text-[#0B0D17] transition-colors"
-            >
-              <span>All case studies</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+        {/* 4. SKILLS & EXPERTISE */}
+        <section id="skills" className="bg-[#07080A] text-[#F4F5F7] py-24 px-4 sm:px-8 border-t border-white/6">
+          <div className="mx-auto max-w-6xl space-y-12">
+            <div className="max-w-2xl space-y-3">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold">Skills &amp; Expertise</h2>
+              <p className="text-base text-[#9CA3AF]">
+                Technologies and tools I use across frontend engineering, backend integration, data
+                workflows, and deployment.
+              </p>
+            </div>
 
-          <div
-            ref={projectsTrackRef}
-            className="flex flex-col md:flex-row gap-8 md:w-max mx-auto md:mx-0 md:pl-8"
-          >
-            {PERSONAL_PROJECTS.map((project) => (
-              <motion.article
-                key={project.slug}
-                whileHover={{ rotateY: 3, rotateX: -2, y: -6 }}
-                transition={{ duration: 0.25 }}
-                style={{ transformStyle: 'preserve-3d' }}
-                className="w-full md:w-[540px] lg:w-[620px] shrink-0 rounded-3xl bg-[#0B0D17] text-[#F5F3EE] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-2xl"
-              >
-                <Link
-                  to={`/work/${project.slug}`}
-                  data-cursor="view"
-                  className="block group"
-                >
-                  <ProjectScreenshot
-                    src={project.desktopImage}
-                    alt={project.title}
-                    layoutId={`project-hero-${project.slug}`}
-                    className="aspect-[16/10]"
-                  />
-                </Link>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {SKILLS_GROUPED.map((group, idx) => {
+                const Icon = SKILL_ICONS[idx % SKILL_ICONS.length];
+                return (
+                  <motion.div
+                    key={group.category}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: idx * 0.04 }}
+                    className="p-6 rounded-2xl bg-[#0F1116] border border-white/8 hover:border-[#F2643D]/40 transition-colors space-y-5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#161922] border border-white/8 flex items-center justify-center text-[#F2643D]">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-display text-lg font-semibold text-white">
+                        {group.category}
+                      </h3>
+                    </div>
 
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#3D5AFE] text-white text-xs font-semibold">
-                      {project.status}
-                    </span>
-                    <span className="text-xs text-[#F5F3EE]/70">{project.category}</span>
-                  </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold">{project.title}</h3>
-                  <p className="text-sm text-[#F5F3EE]/75 leading-relaxed">{project.tagline}</p>
-                  <div className="pt-2">
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full bg-[#F5F3EE] hover:bg-[#FF6A3D] text-[#0B0D17] text-xs font-bold transition-colors"
-                    >
-                      <span>Open case study</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1.5 rounded-lg bg-[#161922] border border-white/6 text-xs font-medium text-[#D1D5DB]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        {/* 5. SKILLS (Solid Off-White #F5F3EE — Drop & Flickable Tags) */}
-        <section className="bg-[#F5F3EE] text-[#0B0D17] py-24 px-4 sm:px-8 overflow-hidden">
-          <div className="mx-auto max-w-6xl space-y-10">
+        {/* 5. FEATURED PROJECTS */}
+        <section id="projects" className="bg-[#0F1116] text-[#F4F5F7] py-24 px-4 sm:px-8 border-t border-white/6">
+          <div className="mx-auto max-w-6xl space-y-14">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold">Skills &amp; tools</h2>
-              <p className="text-sm text-[#0B0D17]/70">Drag or flick any tag</p>
+              <div className="space-y-3">
+                <h2 className="font-display text-3xl sm:text-5xl font-bold">Featured Projects</h2>
+                <p className="text-base text-[#9CA3AF] max-w-xl">
+                  Real deployments across highway operations, healthcare workflows, digital services,
+                  and internal tooling.
+                </p>
+              </div>
+              <Link
+                to="/work"
+                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#F2643D] hover:text-white transition-colors"
+              >
+                <span>View All Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
-            <div
-              ref={skillsBoxRef}
-              className="flex flex-wrap gap-3 sm:gap-4 py-4"
-            >
-              {ALL_SKILLS.map((skill, idx) => (
-                <motion.div
-                  key={skill}
-                  drag
-                  dragConstraints={skillsBoxRef}
-                  dragElastic={0.4}
-                  whileDrag={{ scale: 1.08 }}
-                  className={`skill-drop-tag cursor-grab active:cursor-grabbing select-none px-5 py-3 rounded-full text-sm font-semibold shadow-sm ${
-                    idx % 3 === 0
-                      ? 'bg-[#0B0D17] text-[#F5F3EE]'
-                      : idx % 3 === 1
-                        ? 'bg-[#3D5AFE] text-white'
-                        : 'bg-[#FF6A3D] text-[#0B0D17]'
-                  }`}
+            <div className="grid md:grid-cols-2 gap-8">
+              {PERSONAL_PROJECTS.map((project, idx) => (
+                <motion.article
+                  key={project.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  className="rounded-3xl bg-[#161922] border border-white/8 hover:border-white/20 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6"
                 >
-                  {skill}
-                </motion.div>
+                  <div className="space-y-5">
+                    <Link
+                      to={`/work/${project.slug}`}
+                      data-cursor="view"
+                      className="block group"
+                    >
+                      <ProjectScreenshot
+                        src={project.desktopImage}
+                        alt={project.title}
+                        layoutId={`project-hero-${project.slug}`}
+                        className="aspect-[16/10]"
+                      />
+                    </Link>
+
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-white/8 text-xs font-medium text-[#F4F5F7]">
+                          {project.status}
+                        </span>
+                        <span className="text-xs text-[#9CA3AF]">{project.category}</span>
+                      </div>
+
+                      <h3 className="font-display text-2xl font-bold text-white">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-sm text-[#9CA3AF] leading-relaxed">{project.tagline}</p>
+
+                      <p className="text-xs text-[#D1D5DB]">
+                        <span className="text-[#F2643D] font-medium">Contribution:</span> Design
+                        &amp; frontend implementation
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 rounded-md bg-[#0F1116] border border-white/6 text-xs text-[#9CA3AF]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/8">
+                    <Link
+                      to={`/work/${project.slug}`}
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-5 rounded-full bg-[#F2643D] hover:bg-white text-[#07080A] text-xs font-semibold transition-colors"
+                    >
+                      <span>Case Study</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-full border border-white/12 hover:border-white text-xs text-[#F4F5F7] transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+
+                    <a
+                      href={PERSONAL_INFO.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub profile"
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-white/12 hover:border-white text-[#9CA3AF] hover:text-white transition-colors ml-auto"
+                    >
+                      <GithubIcon className="w-4 h-4" />
+                    </a>
+                  </div>
+                </motion.article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 6. EXPERIENCE & EDUCATION (Solid Ink #0B0D17 — Drawing Path + Alternating Slides) */}
-        <section className="bg-[#0B0D17] text-[#F5F3EE] py-24 px-4 sm:px-8 overflow-hidden">
+        {/* 6. EXPERIENCE & EDUCATION */}
+        <section id="experience" className="bg-[#07080A] text-[#F4F5F7] py-24 px-4 sm:px-8 border-t border-white/6">
           <div className="mx-auto max-w-5xl space-y-14">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold">
                 Experience &amp; Education
               </h2>
               <Link
                 to="/experience"
-                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-[#FF6A3D] hover:text-[#F5F3EE] transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#F2643D] hover:text-white transition-colors"
               >
-                <span>Full timeline</span>
+                <span>Full Timeline</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="relative pl-8 sm:pl-0">
-              {/* Drawing path */}
+            <div className="relative pl-8 space-y-8">
               <div
                 ref={expLineRef}
                 style={{ transformOrigin: 'top center' }}
-                className="absolute left-3 sm:left-1/2 top-0 bottom-0 w-0.5 bg-[#FF6A3D] sm:-translate-x-1/2"
+                className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-[#F2643D]"
               />
 
-              <div className="space-y-10">
-                {/* Experience */}
-                <div className="exp-slide-item sm:w-[46%] sm:mr-auto p-6 rounded-2xl bg-[#151828]">
-                  <span className="text-xs font-bold text-[#FF6A3D]">{EXPERIENCE_ITEM.period}</span>
-                  <h3 className="font-display text-xl font-bold mt-1">{EXPERIENCE_ITEM.role}</h3>
-                  <p className="text-sm text-[#F5F3EE]/80">{EXPERIENCE_ITEM.company}</p>
-                  <p className="text-xs text-[#F5F3EE]/70 mt-2 leading-relaxed">
-                    {EXPERIENCE_ITEM.summary}
-                  </p>
-                </div>
+              <div className="relative p-6 rounded-2xl bg-[#0F1116] border border-white/8 space-y-2">
+                <span className="absolute -left-[29px] top-7 w-3 h-3 rounded-full bg-[#F2643D]" />
+                <span className="text-xs font-semibold text-[#F2643D]">
+                  {EXPERIENCE_ITEM.period}
+                </span>
+                <h3 className="font-display text-xl font-bold">{EXPERIENCE_ITEM.role}</h3>
+                <p className="text-sm text-[#D1D5DB]">{EXPERIENCE_ITEM.company}</p>
+                <p className="text-sm text-[#9CA3AF] leading-relaxed">{EXPERIENCE_ITEM.summary}</p>
+              </div>
 
-                {/* Education */}
-                {EDUCATION_TIMELINE.map((edu, idx) => (
-                  <div
-                    key={edu.degree}
-                    className={`exp-slide-item sm:w-[46%] p-6 rounded-2xl bg-[#151828] ${
-                      idx % 2 === 0 ? 'sm:ml-auto' : 'sm:mr-auto'
-                    }`}
-                  >
-                    <span className="text-xs font-bold text-[#3D5AFE]">{edu.period}</span>
-                    <h3 className="font-display text-xl font-bold mt-1">{edu.degree}</h3>
-                    <p className="text-sm text-[#F5F3EE]/80">{edu.institution}</p>
-                  </div>
-                ))}
-
-                {/* Certifications summary */}
-                <div className="exp-slide-item sm:w-[46%] sm:ml-auto p-6 rounded-2xl bg-[#151828]">
-                  <span className="text-xs font-bold text-[#D4AF37]">Certifications</span>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[#F5F3EE]/85">
-                    {CERTIFICATIONS.map((c) => (
-                      <li key={c.title}>
-                        {c.title} — {c.issuer}
-                      </li>
-                    ))}
-                  </ul>
+              {EDUCATION_TIMELINE.map((edu) => (
+                <div
+                  key={edu.degree}
+                  className="relative p-6 rounded-2xl bg-[#0F1116] border border-white/8 space-y-1.5"
+                >
+                  <span className="absolute -left-[29px] top-7 w-3 h-3 rounded-full bg-white/30" />
+                  <span className="text-xs font-medium text-[#9CA3AF]">{edu.period}</span>
+                  <h3 className="font-display text-xl font-bold">{edu.degree}</h3>
+                  <p className="text-sm text-[#D1D5DB]">{edu.institution}</p>
                 </div>
+              ))}
+
+              <div className="relative p-6 rounded-2xl bg-[#0F1116] border border-white/8 space-y-2">
+                <span className="absolute -left-[29px] top-7 w-3 h-3 rounded-full bg-white/30" />
+                <span className="text-xs font-medium text-[#F2643D]">Certifications</span>
+                <ul className="grid sm:grid-cols-2 gap-2 pt-1 text-sm text-[#D1D5DB]">
+                  {CERTIFICATIONS.map((c) => (
+                    <li key={c.title}>
+                      {c.title} — <span className="text-[#9CA3AF]">{c.issuer}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 7. CONTACT (Solid Coral #FF6A3D + Glossy 3D Object) */}
-        <section className="bg-[#FF6A3D] text-[#0B0D17] py-24 px-4 sm:px-8 overflow-hidden">
+        {/* 7. CONTACT */}
+        <section id="contact" className="bg-[#0F1116] text-[#F4F5F7] py-24 px-4 sm:px-8 border-t border-white/6 overflow-hidden">
           <div className="mx-auto max-w-6xl grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-8">
-              <h2 className="font-display text-5xl sm:text-7xl font-extrabold leading-[1.02]">
-                Let&apos;s work together
+            <div className="lg:col-span-7 space-y-7">
+              <h2 className="font-display text-4xl sm:text-6xl font-bold leading-tight">
+                Have an idea? Let&apos;s build something great
               </h2>
-              <p className="text-base sm:text-xl text-[#0B0D17]/85 max-w-lg leading-relaxed">
-                Open to software development roles, internships, and client storefront builds.
+              <p className="text-base sm:text-lg text-[#9CA3AF] max-w-lg leading-relaxed">
+                Open to software development roles, internships, and client storefront projects.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <MagneticButton>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#0B0D17] hover:bg-[#F5F3EE] text-[#F5F3EE] hover:text-[#0B0D17] text-sm font-bold transition-colors"
+                    className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#F2643D] hover:bg-white text-[#07080A] text-sm font-semibold transition-colors"
                   >
-                    <span>Email me</span>
+                    <span>Email Me</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </MagneticButton>
@@ -546,16 +564,16 @@ export function HomePage() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full bg-[#F5F3EE] hover:bg-[#0B0D17] text-[#0B0D17] hover:text-[#F5F3EE] text-sm font-bold transition-colors"
+                    className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full bg-[#161922] hover:bg-white/10 border border-white/12 text-[#F4F5F7] text-sm font-medium transition-colors"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-4 h-4" />
+                        <Check className="w-4 h-4 text-emerald-400" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-4 h-4 text-[#F2643D]" />
                         <span>{PERSONAL_INFO.email}</span>
                       </>
                     )}
@@ -563,24 +581,24 @@ export function HomePage() {
                 </MagneticButton>
               </div>
 
-              <div className="flex flex-wrap gap-6 pt-2 text-sm font-bold">
+              <div className="flex flex-wrap gap-5 pt-2">
                 <a
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1 hover:underline"
+                  className="min-h-[44px] inline-flex items-center gap-2 text-sm text-[#D1D5DB] hover:text-[#F2643D] transition-colors"
                 >
+                  <LinkedinIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1 hover:underline"
+                  className="min-h-[44px] inline-flex items-center gap-2 text-sm text-[#D1D5DB] hover:text-[#F2643D] transition-colors"
                 >
+                  <GithubIcon className="w-4 h-4" />
                   <span>GitHub</span>
-                  <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -592,7 +610,7 @@ export function HomePage() {
                 </Suspense>
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <div className="w-48 h-48 rounded-full bg-[#0B0D17] text-[#F5F3EE] flex items-center justify-center font-display text-5xl font-extrabold">
+                  <div className="w-44 h-44 rounded-full bg-[#161922] border border-white/10 flex items-center justify-center font-display text-4xl font-bold text-[#F2643D]">
                     KP
                   </div>
                 </div>
@@ -610,7 +628,7 @@ function Hero2DStack() {
     <div className="relative w-full h-full flex items-center justify-center">
       <Link
         to="/work/snhop"
-        className="absolute w-[74%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl -translate-x-5 -translate-y-6 -rotate-3"
+        className="absolute w-[74%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/10 -translate-x-5 -translate-y-6 -rotate-3"
       >
         <img
           src="/projects/snhop/desktop.webp"
@@ -621,7 +639,7 @@ function Hero2DStack() {
       </Link>
       <Link
         to="/work/opd"
-        className="absolute w-[74%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl translate-x-5 translate-y-6 rotate-3"
+        className="absolute w-[74%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/10 translate-x-5 translate-y-6 rotate-3"
       >
         <img
           src="/projects/opd/desktop.webp"
@@ -632,7 +650,7 @@ function Hero2DStack() {
       </Link>
       <Link
         to="/work/mahi"
-        className="relative z-10 w-[82%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl"
+        className="relative z-10 w-[82%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/15"
       >
         <img
           src="/projects/mahi/hero-desktop.webp"
@@ -648,7 +666,7 @@ function Hero2DStack() {
 function Mahi2DFallback() {
   return (
     <div className="relative w-full h-full flex items-center justify-center">
-      <div className="w-[88%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl">
+      <div className="w-[88%] aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
         <img
           src="/projects/mahi/hero-desktop.webp"
           alt="MAHI Sarees and Dresses desktop view"
@@ -656,7 +674,7 @@ function Mahi2DFallback() {
           className="w-full h-full object-cover object-top"
         />
       </div>
-      <div className="absolute right-2 sm:right-6 bottom-2 w-24 sm:w-36 rounded-2xl overflow-hidden shadow-2xl">
+      <div className="absolute right-2 sm:right-6 bottom-2 w-24 sm:w-36 rounded-2xl overflow-hidden shadow-2xl border border-white/15">
         <img
           src="/projects/mahi/hero-mobile.webp"
           alt="MAHI Sarees and Dresses mobile view"

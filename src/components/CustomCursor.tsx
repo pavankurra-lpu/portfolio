@@ -23,33 +23,25 @@ export function CustomCursor() {
       mouseY.set(e.clientY);
 
       const target = e.target as HTMLElement | null;
-      const projectEl = target?.closest('[data-cursor="view"]');
-      setIsProject(Boolean(projectEl));
+      setIsProject(Boolean(target?.closest('[data-cursor="view"]')));
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
   }, [prefersReduced, mouseX, mouseY]);
 
-  if (!enabled) return null;
+  if (!enabled || !isProject) return null;
 
   return (
     <motion.div
       aria-hidden="true"
       style={{ x, y }}
-      className="fixed top-0 left-0 z-[90] pointer-events-none -translate-x-1/2 -translate-y-1/2 hidden lg:flex items-center justify-center"
+      initial={{ scale: 0.6, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={{ scale: 0.6, opacity: 0 }}
+      className="fixed top-0 left-0 z-[90] pointer-events-none -translate-x-1/2 -translate-y-1/2 hidden lg:flex items-center justify-center w-16 h-16 rounded-full bg-[#F2643D] text-[#07080A] text-xs font-bold shadow-lg"
     >
-      <motion.div
-        animate={{
-          width: isProject ? 64 : 12,
-          height: isProject ? 64 : 12,
-          backgroundColor: isProject ? '#FF4D29' : '#111113',
-        }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="rounded-full flex items-center justify-center text-xs font-medium text-white"
-      >
-        {isProject && <span>View</span>}
-      </motion.div>
+      View
     </motion.div>
   );
 }

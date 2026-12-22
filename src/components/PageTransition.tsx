@@ -4,14 +4,12 @@ import { motion } from 'framer-motion';
 interface PageTransitionProps {
   title: string;
   description: string;
-  curtainColor?: string;
   children: ReactNode;
 }
 
 export function PageTransition({
   title,
   description,
-  curtainColor = '#111113',
   children,
 }: PageTransitionProps) {
   useEffect(() => {
@@ -24,25 +22,13 @@ export function PageTransition({
   }, [title, description]);
 
   return (
-    <div className="relative">
-      {/* Solid color curtain */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 1 }}
-        transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-        style={{ originY: 0, backgroundColor: curtainColor }}
-        className="fixed inset-0 z-40 pointer-events-none"
-      />
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.35 }}
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }

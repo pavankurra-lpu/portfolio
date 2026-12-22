@@ -299,11 +299,30 @@ export const CLIENT_PROJECTS = PROJECTS.filter((p) => p.type === 'client');
 export const PERSONAL_PROJECTS = PROJECTS.filter((p) => p.type === 'personal');
 
 export const SKILLS_GROUPED = [
-  { category: 'Programming', items: ['Python', 'C', 'JavaScript'] },
-  { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Tailwind CSS'] },
-  { category: 'Backend', items: ['Node.js', 'Express.js'] },
-  { category: 'Libraries', items: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn', 'GSAP', 'Framer Motion'] },
-  { category: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Google Colab', 'Vercel'] },
+  {
+    category: 'Frontend Development',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
+  },
+  {
+    category: 'Backend Development',
+    items: ['Node.js', 'Express.js', 'Supabase'],
+  },
+  {
+    category: 'Programming Languages',
+    items: ['Python', 'C', 'JavaScript', 'TypeScript'],
+  },
+  {
+    category: 'UI/UX & Interactive Motion',
+    items: ['GSAP', 'Framer Motion', 'Lenis', 'Three.js', 'Embla', 'Swiper'],
+  },
+  {
+    category: 'AI, Data & Notebooks',
+    items: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn', 'Google Colab'],
+  },
+  {
+    category: 'Tools & Technologies',
+    items: ['Git', 'GitHub', 'VS Code', 'Vite', 'Vercel'],
+  },
 ];
 
 export const ALL_SKILLS = [

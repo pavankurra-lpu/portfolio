@@ -33,44 +33,23 @@ export function ProjectCaseStudyPage({ slug }: ProjectCaseStudyPageProps) {
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
 
   const isMahi = slug === 'mahi';
-  const isDarkCanvas = isMahi || slug === 'snhop' || slug === 'ekadanta';
 
-  // MAHI changes page colour to wine and gold; other projects use solid studio colors
+  // MAHI uses its wine and gold palette; other case studies use consistent dark agency surfaces
   const canvasClass = isMahi
     ? 'bg-[#3E0A16] text-[#F5F3EE]'
-    : slug === 'snhop'
-      ? 'bg-[#0B0D17] text-[#F5F3EE]'
-      : slug === 'ekadanta'
-        ? 'bg-[#3D5AFE] text-[#F5F3EE]'
-        : 'bg-[#F5F3EE] text-[#0B0D17]';
+    : 'bg-[#07080A] text-[#F4F5F7]';
 
-  const curtainColor = isMahi
-    ? '#3E0A16'
-    : slug === 'ekadanta'
-      ? '#3D5AFE'
-      : '#0B0D17';
-  const mutedText = isMahi
-    ? 'text-[#F5F3EE]/80'
-    : isDarkCanvas
-      ? 'text-[#F5F3EE]/75'
-      : 'text-[#0B0D17]/75';
-  const surfaceBg = isMahi
-    ? 'bg-[#2A0710]'
-    : slug === 'snhop'
-      ? 'bg-[#151828]'
-      : slug === 'ekadanta'
-        ? 'bg-[#2A44D8]'
-        : 'bg-[#E6E2D8]';
+  const mutedText = isMahi ? 'text-[#F5F3EE]/80' : 'text-[#9CA3AF]';
+  const surfaceBg = isMahi ? 'bg-[#2A0710]' : 'bg-[#0F1116] border border-white/8';
   const accentBtn = isMahi
     ? 'bg-[#D4AF37] hover:bg-[#F5F3EE] text-[#3E0A16]'
-    : 'bg-[#FF6A3D] hover:bg-[#F5F3EE] text-[#0B0D17]';
-  const accentText = isMahi ? 'text-[#D4AF37]' : slug === 'ekadanta' ? 'text-[#F5F3EE]' : 'text-[#FF6A3D]';
+    : 'bg-[#F2643D] hover:bg-white text-[#07080A]';
+  const accentText = isMahi ? 'text-[#D4AF37]' : 'text-[#F2643D]';
 
   return (
     <PageTransition
       title={`${project.shortTitle} — Kurra Pavan`}
       description={project.intro}
-      curtainColor={curtainColor}
     >
       <article className={`${canvasClass} pt-32 pb-24 px-4 sm:px-8 transition-colors duration-500`}>
         <div className="mx-auto max-w-6xl space-y-16">
@@ -88,10 +67,8 @@ export function ProjectCaseStudyPage({ slug }: ProjectCaseStudyPageProps) {
                 isMahi
                   ? 'bg-[#D4AF37]/20 text-[#D4AF37]'
                   : project.isInProgress
-                    ? 'bg-amber-500/20 text-amber-700'
-                    : isDarkCanvas
-                      ? 'bg-white/10 text-white'
-                      : 'bg-[#111113] text-[#F4F2ED]'
+                    ? 'bg-amber-500/20 text-amber-300'
+                    : 'bg-white/10 text-white'
               }`}
             >
               {project.status}
@@ -126,11 +103,7 @@ export function ProjectCaseStudyPage({ slug }: ProjectCaseStudyPageProps) {
               <button
                 type="button"
                 onClick={() => setShowLiveModal(true)}
-                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full border text-xs sm:text-sm font-semibold transition-colors ${
-                  isDarkCanvas
-                    ? 'border-white/25 hover:border-white text-white'
-                    : 'border-[#111113]/25 hover:border-[#111113] text-[#111113]'
-                }`}
+                className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full border border-white/25 hover:border-white text-white text-xs sm:text-sm font-semibold transition-colors"
               >
                 <Eye className="w-4 h-4" />
                 <span>Live Preview Modal</span>
@@ -140,11 +113,7 @@ export function ProjectCaseStudyPage({ slug }: ProjectCaseStudyPageProps) {
 
           {/* Disclaimer if applicable */}
           {project.disclaimer && (
-            <div
-              className={`flex items-start gap-3 p-5 rounded-2xl ${
-                isDarkCanvas ? 'bg-amber-500/10 text-amber-200' : 'bg-amber-500/15 text-amber-950'
-              }`}
-            >
+            <div className="flex items-start gap-3 p-5 rounded-2xl bg-amber-500/10 text-amber-200 border border-amber-500/20">
               <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
               <p className="text-xs sm:text-sm leading-relaxed">{project.disclaimer}</p>
             </div>
@@ -259,9 +228,7 @@ export function ProjectCaseStudyPage({ slug }: ProjectCaseStudyPageProps) {
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium ${
-                      isDarkCanvas ? 'bg-white/10 text-white' : 'bg-[#F4F2ED] text-[#111113]'
-                    }`}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white"
                   >
                     {tech}
                   </span>
