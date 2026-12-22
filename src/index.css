@@ -2,19 +2,19 @@
 
 @layer base {
   :root {
-    --bg-paper: #f7f5f0;
-    --bg-surface: #ece8df;
-    --ink-primary: #141413;
-    --ink-muted: #5e5c56;
-    --accent-terracotta: #c84b31;
-    --hairline: rgba(20, 20, 19, 0.1);
+    color-scheme: dark;
+    --bg-studio: #06070b;
+    --bg-surface: #0c0e14;
+    --bg-elevated: #131620;
+    --text-primary: #f4f3ef;
+    --text-muted: #989aa6;
+    --accent-warm: #f2643d;
   }
 
   html {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-paper);
-    color: var(--ink-primary);
-    scroll-behavior: smooth;
+    background-color: var(--bg-studio);
+    color: var(--text-primary);
   }
 
   h1, h2, h3, h4, .font-display {
@@ -22,16 +22,21 @@
   }
 }
 
+/* Subtle studio film grain */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f5f0;
+  background: #06070b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d2cdc2;
+  background: #232736;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c84b31;
+  background: #f2643d;
 }
