@@ -446,14 +446,6 @@ export const TIMELINE_ENTRIES = [
       'Student outreach and engagement, lead generation and follow-ups, promoting technical training and internship programs, and client requirement discovery.',
   },
   {
-    period: 'July 2025',
-    title: 'Summer Training — Algorithms & Highway Emergency Detection',
-    org: 'Lovely Infotech',
-    type: 'Training',
-    summary:
-      'Focused on core algorithms and built a program to detect highway emergencies.',
-  },
-  {
     period: '2023 – 2027',
     title: 'B.Tech Computer Science and Engineering',
     org: 'Lovely Professional University',
