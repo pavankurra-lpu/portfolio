@@ -300,28 +300,28 @@ export const PERSONAL_PROJECTS = PROJECTS.filter((p) => p.type === 'personal');
 
 export const SKILLS_GROUPED = [
   {
-    category: 'Frontend Development',
-    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
-  },
-  {
-    category: 'Backend Development',
-    items: ['Node.js', 'Express.js', 'Supabase'],
-  },
-  {
     category: 'Programming Languages',
     items: ['Python', 'C', 'JavaScript', 'TypeScript'],
   },
   {
-    category: 'UI/UX & Interactive Motion',
-    items: ['GSAP', 'Framer Motion', 'Lenis', 'Three.js', 'Embla', 'Swiper'],
+    category: 'Frontend',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
   },
   {
-    category: 'AI, Data & Notebooks',
-    items: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn', 'Google Colab'],
+    category: 'Backend',
+    items: ['Node.js', 'Express.js'],
   },
   {
-    category: 'Tools & Technologies',
-    items: ['Git', 'GitHub', 'VS Code', 'Vite', 'Vercel'],
+    category: 'Databases',
+    items: ['Supabase (PostgreSQL)'],
+  },
+  {
+    category: 'Tools and Technologies',
+    items: ['Git', 'GitHub', 'VS Code', 'Vite', 'Vercel', 'Google Colab'],
+  },
+  {
+    category: 'Creative Development & 3D',
+    items: ['Three.js', 'React Three Fiber', 'GSAP', 'Framer Motion', 'Lenis'],
   },
 ];
 

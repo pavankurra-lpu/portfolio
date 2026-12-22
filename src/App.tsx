@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { StudioPreloader } from './components/StudioPreloader';
+import { SpotlightCursor } from './components/SpotlightCursor';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -39,6 +40,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       {!loaded && <StudioPreloader onComplete={() => setLoaded(true)} />}
+      <SpotlightCursor />
       <div className="min-h-screen flex flex-col bg-[#06070B] text-[#F4F3EF] studio-grain overflow-x-clip">
         <Navbar />
         <main className="flex-1">

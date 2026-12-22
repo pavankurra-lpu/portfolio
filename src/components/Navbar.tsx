@@ -1,18 +1,18 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 const SECTIONS = [
-  { id: 'work', label: 'Work' },
+  { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export function Navbar() {
-  const [activeId, setActiveId] = useState<string>('');
+  const [activeId, setActiveId] = useState<string>('top');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -40,11 +40,11 @@ export function Navbar() {
       <header className="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 pointer-events-none">
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto max-w-6xl rounded-full bg-[#0C0E14]/75 backdrop-blur-xl border border-white/10 px-4 sm:px-6 h-14 flex items-center justify-between gap-4 pointer-events-auto shadow-[0_16px_48px_rgba(0,0,0,0.45)]"
+          className="mx-auto max-w-5xl rounded-full bg-[#0C0E14]/75 backdrop-blur-xl border border-white/10 px-4 sm:px-6 h-13 flex items-center justify-between gap-4 pointer-events-auto shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
         >
           <a
             href="#top"
-            className="min-h-[44px] inline-flex items-center gap-2.5 text-sm font-semibold text-[#F4F3EF] hover:text-[#F2643D] transition-colors px-2"
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#F4F3EF] hover:text-[#F2643D] transition-colors px-2"
           >
             <span className="w-2 h-2 rounded-full bg-[#F2643D]" />
             <span>{PERSONAL_INFO.name}</span>
@@ -63,7 +63,7 @@ export function Navbar() {
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="studio-active-pill"
+                        layoutId="studio-nav-active"
                         transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                         className="absolute inset-0 rounded-full bg-white/10 border border-white/10 -z-10"
                       />
@@ -75,21 +75,14 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center">
             <a
               href={PERSONAL_INFO.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] inline-flex items-center px-3 text-xs font-medium text-[#989AA6] hover:text-white transition-colors"
+              className="min-h-[40px] inline-flex items-center px-3.5 rounded-full border border-white/10 hover:border-white/30 text-xs font-medium text-[#F4F3EF] transition-colors"
             >
               Resume
-            </a>
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 rounded-full bg-[#F2643D] hover:bg-white text-[#06070B] text-xs font-semibold transition-colors"
-            >
-              <span>Let&apos;s Connect</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
@@ -111,7 +104,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.22 }}
             className="fixed inset-0 z-30 bg-[#06070B]/98 backdrop-blur-xl text-[#F4F3EF] flex flex-col justify-between px-6 pt-28 pb-10 md:hidden"
           >
             <nav aria-label="Mobile Navigation" className="space-y-2">
@@ -137,14 +130,6 @@ export function Navbar() {
                 Resume (PDF)
               </a>
             </nav>
-
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F2643D] text-[#06070B] text-sm font-bold"
-            >
-              <span>Let&apos;s Connect</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </motion.div>
         )}
       </AnimatePresence>
