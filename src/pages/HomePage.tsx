@@ -1,51 +1,28 @@
-import { lazy, Suspense, useState } from 'react';
-import { ProjectCaseStudy } from '../data/portfolioData';
-import { HeroSection } from '../sections/HeroSection';
-import { WorkSection } from '../sections/WorkSection';
-import { AboutSection } from '../sections/AboutSection';
-import { ExperienceSection } from '../sections/ExperienceSection';
-import { ContactSection } from '../sections/ContactSection';
-
-const CaseStudyModal = lazy(() =>
-  import('../components/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
-);
-const LivePreviewModal = lazy(() =>
-  import('../components/LivePreviewModal').then((m) => ({ default: m.LivePreviewModal }))
-);
+import { LiquidWipe } from '@/components/LiquidWipe';
+import { HeroSection } from '@/sections/HeroSection';
+import { AboutSection } from '@/sections/AboutSection';
+import { SnhopStorySection } from '@/sections/SnhopStorySection';
+import { ProjectGallerySection } from '@/sections/ProjectGallerySection';
+import { ClientStorefrontsSection } from '@/sections/ClientStorefrontsSection';
+import { SkillsConstellationSection } from '@/sections/SkillsConstellationSection';
+import { TimelineSection } from '@/sections/TimelineSection';
+import { ContactSection } from '@/sections/ContactSection';
+import { PERSONAL_INFO } from '@/data/portfolioData';
 
 export function HomePage() {
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<ProjectCaseStudy | null>(null);
-  const [livePreviewProject, setLivePreviewProject] = useState<ProjectCaseStudy | null>(null);
-
   return (
-    <>
+    <LiquidWipe
+      title="Kurra Pavan — Creative Developer & Software Engineer"
+      description={PERSONAL_INFO.description}
+    >
       <HeroSection />
-      <WorkSection onSelectProject={setSelectedCaseStudy} />
       <AboutSection />
-      <ExperienceSection />
+      <SnhopStorySection />
+      <ProjectGallerySection />
+      <ClientStorefrontsSection />
+      <SkillsConstellationSection />
+      <TimelineSection />
       <ContactSection />
-
-      {selectedCaseStudy && (
-        <Suspense fallback={null}>
-          <CaseStudyModal
-            project={selectedCaseStudy}
-            onClose={() => setSelectedCaseStudy(null)}
-            onOpenLive={(p) => {
-              setSelectedCaseStudy(null);
-              setLivePreviewProject(p);
-            }}
-          />
-        </Suspense>
-      )}
-
-      {livePreviewProject && (
-        <Suspense fallback={null}>
-          <LivePreviewModal
-            project={livePreviewProject}
-            onClose={() => setLivePreviewProject(null)}
-          />
-        </Suspense>
-      )}
-    </>
+    </LiquidWipe>
   );
 }

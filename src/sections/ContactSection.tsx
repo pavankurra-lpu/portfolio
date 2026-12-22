@@ -1,13 +1,73 @@
-import { useState } from 'react';
-import { ArrowUpRight, Copy, Check, FileText } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
-import { MagneticButton } from '../components/MagneticButton';
-import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Copy, Check } from 'lucide-react';
+import { PERSONAL_INFO } from '@/data/portfolioData';
+import { MagneticButton } from '@/components/MagneticButton';
+import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { useSupports3D } from '@/utils/deviceCapability';
 
 export function ContactSection() {
+  const supports3D = useSupports3D();
   const [copied, setCopied] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const handleCopyEmail = async () => {
+  // Lightweight scoped Splash Canvas active only inside Contact on desktop
+  useEffect(() => {
+    if (!supports3D || !canvasRef.current) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const drops: { x: number; y: number; r: number; a: number }[] = [];
+    let raf = 0;
+
+    const onMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      drops.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        r: 6,
+        a: 0.45,
+      });
+    };
+
+    const parent = canvas.parentElement;
+    parent?.addEventListener('mousemove', onMove);
+
+    const loop = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.r += 1.6;
+        d.a -= 0.014;
+        if (d.a <= 0) {
+          drops.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(143, 211, 255, ${d.a})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      parent?.removeEventListener('mousemove', onMove);
+    };
+  }, [supports3D]);
+
+  const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(PERSONAL_INFO.email);
       setCopied(true);
@@ -19,19 +79,37 @@ export function ContactSection() {
 
   return (
     <section
-      id="contact"
-      className="bg-[#070709] text-[#F2EFE9] py-28 px-4 sm:px-8 border-t border-white/10"
+      data-hide-cursor="true"
+      className="relative bg-[#101624] text-[#F3F5FA] py-28 px-4 sm:px-8 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl space-y-12">
-        <div className="max-w-4xl space-y-4">
-          <p className="font-editorial italic text-2xl sm:text-3xl text-[#E8522E]">
-            Start a Conversation
-          </p>
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.03]">
-            Have an idea? Let&apos;s build something enduring
+      {/* Background Beams SVG */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-25"
+        viewBox="0 0 1200 600"
+        fill="none"
+      >
+        <path d="M100 600 L420 0" stroke="#8FD3FF" strokeWidth="1" />
+        <path d="M400 600 L720 0" stroke="#FFB224" strokeWidth="1" />
+        <path d="M800 600 L1080 0" stroke="#8FD3FF" strokeWidth="1" />
+      </svg>
+
+      {/* Scoped Splash Cursor Canvas */}
+      {supports3D && (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full"
+        />
+      )}
+
+      <div className="relative z-10 mx-auto max-w-6xl space-y-10">
+        <div className="max-w-3xl space-y-4">
+          <h2 className="font-display text-4xl sm:text-6xl font-extrabold leading-tight">
+            Let&apos;s build something together
           </h2>
-          <p className="text-base sm:text-lg text-[#8C8A84] max-w-xl leading-relaxed pt-2">
-            Open to software engineering roles, internships, and client storefront collaborations.
+          <p className="text-base sm:text-lg text-[#8E97AD] max-w-xl leading-relaxed">
+            Open to software development roles, internships, and client web projects.
           </p>
         </div>
 
@@ -39,9 +117,9 @@ export function ContactSection() {
           <MagneticButton>
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="min-h-[48px] inline-flex items-center gap-2 px-7 bg-[#E8522E] hover:bg-[#F2EFE9] text-[#070709] text-sm font-semibold transition-colors"
+              className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#FFB224] hover:bg-[#F3F5FA] text-[#05070D] text-sm font-semibold transition-colors"
             >
-              <span>Email Me</span>
+              <span>Email me</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </MagneticButton>
@@ -49,8 +127,8 @@ export function ContactSection() {
           <MagneticButton>
             <button
               type="button"
-              onClick={handleCopyEmail}
-              className="min-h-[48px] inline-flex items-center gap-2 px-6 border border-white/20 hover:border-[#F2EFE9] text-[#F2EFE9] text-sm font-mono transition-colors"
+              onClick={handleCopy}
+              className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-full bg-[#05070D] border border-[#D9DEE8]/20 hover:border-[#8FD3FF] text-[#F3F5FA] text-sm font-medium transition-colors"
             >
               {copied ? (
                 <>
@@ -59,7 +137,7 @@ export function ContactSection() {
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-[#E8522E]" />
+                  <Copy className="w-4 h-4 text-[#FFB224]" />
                   <span>{PERSONAL_INFO.email}</span>
                 </>
               )}
@@ -67,34 +145,30 @@ export function ContactSection() {
           </MagneticButton>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-wrap items-center gap-8 text-sm font-medium">
-          <a
-            href={PERSONAL_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center gap-2 text-[#F2EFE9] hover:text-[#E8522E] transition-colors"
-          >
-            <LinkedinIcon className="w-4 h-4" />
-            <span>LinkedIn</span>
-          </a>
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center gap-2 text-[#F2EFE9] hover:text-[#E8522E] transition-colors"
-          >
-            <GithubIcon className="w-4 h-4" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href={PERSONAL_INFO.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center gap-2 text-[#F2EFE9] hover:text-[#E8522E] transition-colors"
-          >
-            <FileText className="w-4 h-4" />
-            <span>Resume (PDF)</span>
-          </a>
+        <div className="flex flex-wrap items-center gap-6 pt-4">
+          <MagneticButton>
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#D9DEE8] hover:text-[#FFB224] transition-colors"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+              <span>LinkedIn</span>
+            </a>
+          </MagneticButton>
+
+          <MagneticButton>
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#D9DEE8] hover:text-[#FFB224] transition-colors"
+            >
+              <GithubIcon className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+          </MagneticButton>
         </div>
       </div>
     </section>

@@ -1,115 +1,36 @@
-import { useState } from 'react';
-import { FileText } from 'lucide-react';
-import { PERSONAL_INFO, SKILLS_GROUPED } from '../data/portfolioData';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { TextGenerateEffect } from '@/components/effects/TextEffects';
 
 export function AboutSection() {
-  const [activeCategory, setActiveCategory] = useState<string>(SKILLS_GROUPED[0].category);
-
-  const selectedGroup =
-    SKILLS_GROUPED.find((g) => g.category === activeCategory) ?? SKILLS_GROUPED[0];
-
   return (
-    <section
-      id="about"
-      className="bg-[#070709] text-[#F2EFE9] py-28 px-4 sm:px-8 border-t border-white/10"
-    >
-      <div className="mx-auto max-w-6xl space-y-20">
-        {/* Editorial Narrative */}
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <p className="font-editorial italic text-2xl text-[#E8522E]">The Craft</p>
-            <h2 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight">
-              About &amp; Capabilities
-            </h2>
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 border border-white/20 hover:border-[#E8522E] text-xs font-mono text-[#F2EFE9] hover:text-[#E8522E] transition-colors"
-            >
-              <FileText className="w-4 h-4" />
-              <span>Download Resume (PDF)</span>
-            </a>
-          </div>
+    <section className="relative bg-[#05070D] text-[#F3F5FA] py-28 px-4 sm:px-8 overflow-hidden">
+      {/* Slow Aurora Mesh */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 50% at 20% 40%, rgba(143, 211, 255, 0.12), transparent 65%), radial-gradient(ellipse 60% 45% at 80% 60%, rgba(255, 178, 36, 0.08), transparent 65%)',
+        }}
+      />
 
-          <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#8C8A84] leading-relaxed">
-            <p>
-              I&apos;m <strong className="text-[#F2EFE9] font-medium">Kurra Pavan</strong>, pursuing
-              a B.Tech in Computer Science and Engineering at{' '}
-              <strong className="text-[#F2EFE9] font-medium">
-                Lovely Professional University (2023–2027)
-              </strong>
-              . I enjoy turning operational and business requirements into clean, interactive web
-              applications.
-            </p>
-            <p>
-              My work spans a live boutique e-commerce platform for{' '}
-              <strong className="text-[#F2EFE9] font-medium">MAHI Sarees and Dresses</strong>, a
-              unified national highway operations simulation (SNHOP), a centralized hospital
-              outpatient records portal (AYUVA Health), and conversion-focused business web
-              experiences.
-            </p>
-          </div>
-        </div>
+      <div className="relative z-10 mx-auto max-w-5xl space-y-10">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#8E97AD]">About</h2>
 
-        {/* Interactive Capabilities Matrix (No percentages, no icon walls) */}
-        <div className="border-t border-white/10 pt-14 grid lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-2">
-            <p className="text-xs font-mono text-[#E8522E]">Interactive Capability Map</p>
-            <div className="divide-y divide-white/10 border-t border-b border-white/10">
-              {SKILLS_GROUPED.map((group) => {
-                const isSelected = group.category === activeCategory;
-                return (
-                  <button
-                    key={group.category}
-                    type="button"
-                    onClick={() => setActiveCategory(group.category)}
-                    onMouseEnter={() => setActiveCategory(group.category)}
-                    className={`w-full min-h-[52px] flex items-center justify-between px-3 text-left transition-colors ${
-                      isSelected
-                        ? 'text-[#F2EFE9] bg-white/[0.04]'
-                        : 'text-[#8C8A84] hover:text-[#F2EFE9]'
-                    }`}
-                  >
-                    <span className="font-display text-base sm:text-lg font-semibold">
-                      {group.category}
-                    </span>
-                    <span
-                      className={`w-2 h-2 transition-colors ${
-                        isSelected ? 'bg-[#E8522E]' : 'bg-white/20'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        <TextGenerateEffect
+          words="I am a Computer Science student at Lovely Professional University who learns by building real products—turning highway simulations, hospital records, machine learning pipelines, and boutique storefronts into clean, dependable software."
+          className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold leading-[1.22] text-[#F3F5FA] max-w-4xl"
+        />
 
-          <div className="lg:col-span-7 p-8 sm:p-10 border border-white/10 bg-[#111115] space-y-6">
-            <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F2EFE9]">
-                {selectedGroup.category}
-              </h3>
-              <span className="font-mono text-xs text-[#E8522E]">
-                {selectedGroup.items.length} tools
-              </span>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              {selectedGroup.items.map((item) => (
-                <span
-                  key={item}
-                  className="px-4 py-2 border border-white/15 bg-[#070709] text-sm font-mono text-[#F2EFE9]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <p className="text-xs font-mono text-[#8C8A84] pt-2">
-              Technologies verified across coursework, client builds, and deployed projects.
-            </p>
-          </div>
+        <div>
+          <Link
+            to="/about"
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#FFB224] hover:text-[#F3F5FA] transition-colors"
+          >
+            <span>More about me</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

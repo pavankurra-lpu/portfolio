@@ -3,46 +3,71 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --atelier-obsidian: #070709;
-    --atelier-charcoal: #111115;
-    --atelier-stone: #f2efe9;
-    --atelier-stone-alt: #e6e1d6;
-    --atelier-muted: #8c8a84;
-    --atelier-accent: #e8522e;
+    --bg-midnight: #05070d;
+    --bg-slate: #101624;
+    --chrome: #d9dee8;
+    --text-white: #f3f5fa;
+    --text-grey: #8e97ad;
+    --signal-amber: #ffb224;
+    --ice-blue: #8fd3ff;
   }
 
   html {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--atelier-obsidian);
-    color: var(--atelier-stone);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-midnight);
+    color: var(--text-white);
+    font-size: 16px;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Syne', sans-serif;
-  }
-
-  .font-editorial {
-    font-family: 'Instrument Serif', Georgia, serif;
-  }
-
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    letter-spacing: 0em;
   }
 }
 
-.atelier-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+/* Static, very faint film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #070709;
+  background: #05070d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272e;
+  background: #1a2236;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e8522e;
+  background: #ffb224;
 }

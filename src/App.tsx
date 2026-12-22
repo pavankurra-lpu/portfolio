@@ -1,15 +1,49 @@
-import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { StudioPreloader } from './components/StudioPreloader';
-import { SpotlightCursor } from './components/SpotlightCursor';
-import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
+import { Preloader } from '@/components/Preloader';
+import { CustomCursor } from '@/components/CustomCursor';
+import { FloatingNav } from '@/components/nav/FloatingNav';
+import { MobileDock } from '@/components/nav/MobileDock';
+import { Footer } from '@/components/Footer';
+
+const HomePage = lazy(() => import('@/pages/HomePage').then((m) => ({ default: m.HomePage })));
+const WorkPage = lazy(() => import('@/pages/WorkPage').then((m) => ({ default: m.WorkPage })));
+const ProjectCaseStudyPage = lazy(() =>
+  import('@/pages/ProjectCaseStudyPage').then((m) => ({ default: m.ProjectCaseStudyPage }))
+);
+const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ExperiencePage = lazy(() =>
+  import('@/pages/ExperiencePage').then((m) => ({ default: m.ExperiencePage }))
+);
+const ContactPage = lazy(() =>
+  import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
 
 gsap.registerPlugin(ScrollTrigger);
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Suspense fallback={<div className="min-h-screen bg-[#05070D]" />}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<ProjectCaseStudyPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </AnimatePresence>
+  );
+}
 
 export function App() {
   const [loaded, setLoaded] = useState(false);
@@ -39,15 +73,18 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {!loaded && <StudioPreloader onComplete={() => setLoaded(true)} />}
-      <SpotlightCursor />
-      <div className="min-h-screen flex flex-col bg-[#070709] text-[#F2EFE9] atelier-grain overflow-x-clip">
-        <Navbar />
-        <main className="flex-1">
-          <HomePage />
-        </main>
-        <Footer />
-      </div>
+      <BrowserRouter>
+        {!loaded && <Preloader onComplete={() => setLoaded(true)} />}
+        <CustomCursor />
+        <div className="min-h-screen flex flex-col bg-[#05070D] text-[#F3F5FA] film-grain overflow-x-clip">
+          <FloatingNav />
+          <MobileDock />
+          <main className="flex-1">
+            <AnimatedRoutes />
+          </main>
+          <Footer />
+        </div>
+      </BrowserRouter>
     </MotionConfig>
   );
 }
