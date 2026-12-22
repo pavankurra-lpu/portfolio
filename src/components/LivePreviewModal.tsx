@@ -21,29 +21,29 @@ export function LivePreviewModal({ project, onClose }: LivePreviewModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#141413]/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={`Live preview of ${project.title}`}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl h-[85vh] rounded-2xl bg-[#0C0C0E] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-5xl h-[85vh] rounded-2xl bg-[#F7F5F0] border border-[#141413]/15 shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 bg-[#151519] border-b border-white/10">
+        <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-[#ECE8DF] border-b border-[#141413]/10">
           <div className="min-w-0">
-            <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F2ED] truncate">
+            <h3 className="font-display text-sm sm:text-base font-semibold text-[#141413] truncate">
               {project.title}
             </h3>
-            <p className="font-mono text-[11px] text-[#A19E96] truncate">{project.liveUrl}</p>
+            <p className="text-xs text-[#5E5C56] truncate">{project.liveUrl}</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FF4D29] hover:bg-[#e53e1c] text-white text-xs font-semibold transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 rounded-full bg-[#141413] hover:bg-[#C84B31] text-[#F7F5F0] text-xs font-medium transition-colors"
             >
               <span>Open in New Tab</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -52,17 +52,17 @@ export function LivePreviewModal({ project, onClose }: LivePreviewModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close live preview"
-              className="p-2 rounded-full text-[#A19E96] hover:text-white hover:bg-white/10 transition-colors"
+              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full text-[#141413] hover:bg-[#141413]/10 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 px-4 sm:px-6 py-2 bg-[#0C0C0E] border-b border-white/8 text-[11px] text-[#A19E96]">
-          <AlertCircle className="w-3.5 h-3.5 text-[#FF4D29] shrink-0" />
+        <div className="flex items-center gap-2 px-5 py-2 bg-[#F7F5F0] border-b border-[#141413]/10 text-xs text-[#5E5C56]">
+          <AlertCircle className="w-3.5 h-3.5 text-[#C84B31] shrink-0" />
           <span>
-            Interactive embedded preview. If the site restricts framing in your browser, use &quot;Open in New Tab&quot; above.
+            Live embedded preview. If the site restricts framing, use &quot;Open in New Tab&quot;.
           </span>
         </div>
 

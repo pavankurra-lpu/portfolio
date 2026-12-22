@@ -2,20 +2,18 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --bg-base: #07080a;
-    --bg-surface: #0f1116;
-    --bg-elevated: #161922;
-    --text-primary: #f4f5f7;
-    --text-secondary: #9ca3af;
-    --accent: #f2643d;
-    --border-subtle: rgba(255, 255, 255, 0.08);
+    --bg-paper: #f7f5f0;
+    --bg-surface: #ece8df;
+    --ink-primary: #141413;
+    --ink-muted: #5e5c56;
+    --accent-terracotta: #c84b31;
+    --hairline: rgba(20, 20, 19, 0.1);
   }
 
   html {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-base);
-    color: var(--text-primary);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
     scroll-behavior: smooth;
   }
 
@@ -24,38 +22,16 @@
   }
 }
 
-/* Subtle link underline */
-.link-underline {
-  position: relative;
-  display: inline-block;
-}
-.link-underline::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.link-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #07080a;
+  background: #f7f5f0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232734;
+  background: #d2cdc2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f2643d;
+  background: #c84b31;
 }
