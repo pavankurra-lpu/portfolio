@@ -7,7 +7,6 @@ import { PROJECTS } from '@/data/portfolioData';
 import { StrataWipe } from '@/components/StrataWipe';
 import { TiltedPreviewCard } from '@/components/TiltedPreviewCard';
 import { DrillCoreDiagram, SmartDustbinDiagram } from '@/components/ProjectDiagrams';
-import { ChipStage } from '@/components/three/ChipStage';
 
 type FilterType = 'all' | 'client' | 'personal';
 
@@ -166,37 +165,31 @@ export function WorkPage() {
       {/* Complete Project Archive with Chip digging beside the header */}
       <div ref={archiveRef} className="py-20 px-4 sm:px-8">
         <div className="mx-auto max-w-6xl space-y-12">
-          <div className="grid grid-cols-12 gap-6 items-center border-b border-[var(--rule)] pb-8 contour-backdrop">
-            <div className="col-span-12 lg:col-span-8 space-y-4">
-              <div className="space-y-2">
-                <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[var(--ink)]">
-                  Selected Work
-                </h1>
-                <p className="text-base text-[var(--stone)] max-w-[60ch]">
-                  Client storefronts, simulations, machine learning, and embedded hardware.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 pt-1">
-                {(['all', 'client', 'personal'] as FilterType[]).map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setFilter(item)}
-                    className={`min-h-[40px] px-5 rounded-full text-xs font-semibold capitalize transition-colors ${
-                      filter === item
-                        ? 'bg-[var(--ochre)] text-[var(--ochre-ink)]'
-                        : 'border border-[var(--rule)] text-[var(--stone)] hover:text-[var(--ink)]'
-                    }`}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--rule)] pb-8 contour-backdrop">
+            <div className="space-y-2">
+              <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[var(--ink)]">
+                Selected Work
+              </h1>
+              <p className="text-base text-[var(--stone)] max-w-[60ch]">
+                Client storefronts, simulations, machine learning, and embedded hardware.
+              </p>
             </div>
 
-            <div className="col-span-12 lg:col-span-4 flex justify-center lg:justify-end">
-              <ChipStage mode="dig" label="Digging through projects" className="w-44 h-44" />
+            <div className="flex items-center gap-2">
+              {(['all', 'client', 'personal'] as FilterType[]).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setFilter(item)}
+                  className={`min-h-[40px] px-5 rounded-full text-xs font-semibold capitalize transition-colors ${
+                    filter === item
+                      ? 'bg-[var(--ochre)] text-[var(--ochre-ink)]'
+                      : 'border border-[var(--rule)] text-[var(--stone)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
           </div>
 

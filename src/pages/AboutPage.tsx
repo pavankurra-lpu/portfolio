@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ArrowRight, Download } from 'lucide-react';
 import { MARQUEE_TOOLS, PERSONAL_INFO, SKILLS_CONSTELLATION } from '@/data/portfolioData';
 import { StrataWipe } from '@/components/StrataWipe';
-import { ChipStage } from '@/components/three/ChipStage';
 
 export function AboutPage() {
   const { hash } = useLocation();
@@ -135,8 +134,8 @@ export function AboutPage() {
             id="skills"
             className="scroll-mt-24 surface-slate strata-edge-top border-t border-[var(--rule)] rounded-2xl p-6 sm:p-10 space-y-12"
           >
-            <div className="grid grid-cols-12 gap-8 items-start">
-              <div className="col-span-12 lg:col-span-8 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-3">
                 <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[var(--ink)]">
                   Skills Index
                 </h2>
@@ -144,10 +143,9 @@ export function AboutPage() {
                   Technologies grouped by domain, alongside the projects where each was applied.
                 </p>
               </div>
-
-              <div className="col-span-12 lg:col-span-4 flex justify-center lg:justify-end">
-                <ChipStage mode="about" label={activeSkillGroup} className="w-44 h-44" />
-              </div>
+              <span className="px-3.5 py-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper)] text-xs font-medium text-[var(--ochre)] self-start sm:self-auto">
+                {activeSkillGroup}
+              </span>
             </div>
 
             <div className="space-y-12">

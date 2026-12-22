@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS } from '@/data/portfolioData';
 import { StrataWipe } from '@/components/StrataWipe';
 import { TiltedPreviewCard } from '@/components/TiltedPreviewCard';
-import { ChipStage } from '@/components/three/ChipStage';
+import { RotatingProjects3D } from '@/components/three/RotatingProjects3D';
 
 const CLIENT_PROJECTS = PROJECTS.filter((p) => p.type === 'client');
 
@@ -173,7 +173,7 @@ export function HomePage() {
         />
 
         <div className="mx-auto max-w-6xl grid grid-cols-12 gap-y-10 lg:gap-x-8 items-center contour-backdrop">
-          <div className="col-span-12 lg:col-span-8 space-y-5 md:space-y-8 relative z-10">
+          <div className="col-span-12 lg:col-span-7 space-y-5 md:space-y-8 relative z-10">
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -240,13 +240,12 @@ export function HomePage() {
             </motion.div>
           </div>
 
-          {/* 3D Mascot Chip — floats beside headline on desktop, cleanly below buttons on mobile */}
-          <div className="col-span-12 lg:col-span-4 flex flex-col items-center justify-center relative z-10">
-            <ChipStage
-              mode="hero"
-              label="Click Chip to hop"
-              className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 cursor-pointer"
-            />
+          {/* Rotating 3D Projects Ring */}
+          <div className="col-span-12 lg:col-span-5 flex flex-col items-center justify-center relative z-10">
+            <RotatingProjects3D className="w-full h-64 sm:h-80 lg:h-[24rem]" />
+            <p className="text-xs text-[var(--stone)] mt-1">
+              Click any rotating screen to open its case study
+            </p>
           </div>
         </div>
       </section>

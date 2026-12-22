@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { StrataWipe } from '@/components/StrataWipe';
-import { ChipStage } from '@/components/three/ChipStage';
+import { RotatingProjects3D } from '@/components/three/RotatingProjects3D';
 
 export function NotFoundPage() {
   return (
@@ -24,8 +24,8 @@ export function NotFoundPage() {
               This layer hasn&apos;t been mapped yet
             </h1>
             <p className="text-lg text-[var(--stone)] max-w-[50ch] leading-relaxed">
-              The route you followed does not exist. Head back to the home trailer or explore the
-              full project archive.
+              The route you followed does not exist. Head back to the home trailer or jump directly
+              into a project below.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
@@ -44,8 +44,8 @@ export function NotFoundPage() {
             </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-5 flex justify-center">
-            <ChipStage mode="lost" label="Chip is looking for this route" className="w-60 h-60" />
+          <div className="col-span-12 lg:col-span-5">
+            <RotatingProjects3D className="w-full h-64 sm:h-72" />
           </div>
         </div>
       </section>
