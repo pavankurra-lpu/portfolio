@@ -13,9 +13,13 @@ const SECTIONS = [
 
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>('top');
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -32,43 +36,52 @@ export function Navbar() {
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 pointer-events-none">
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
+          scrolled
+            ? 'bg-[#070709]/85 backdrop-blur-md border-b border-white/10'
+            : 'bg-transparent'
+        }`}
+      >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto max-w-5xl rounded-full bg-[#0C0E14]/75 backdrop-blur-xl border border-white/10 px-4 sm:px-6 h-13 flex items-center justify-between gap-4 pointer-events-auto shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
+          className="mx-auto max-w-6xl px-4 sm:px-8 h-16 flex items-center justify-between gap-4"
         >
           <a
             href="#top"
-            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#F4F3EF] hover:text-[#F2643D] transition-colors px-2"
+            className="min-h-[44px] inline-flex items-center gap-2.5 text-sm font-semibold text-[#F2EFE9] hover:text-[#E8522E] transition-colors"
           >
-            <span className="w-2 h-2 rounded-full bg-[#F2643D]" />
+            <span className="w-1.5 h-1.5 bg-[#E8522E]" />
             <span>{PERSONAL_INFO.name}</span>
           </a>
 
-          <ul className="hidden md:flex items-center gap-1">
+          <ul className="hidden md:flex items-center gap-7">
             {SECTIONS.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={`relative min-h-[40px] inline-flex items-center px-3.5 rounded-full text-sm transition-colors ${
-                      isActive ? 'text-white font-medium' : 'text-[#989AA6] hover:text-white'
+                    className={`relative min-h-[44px] inline-flex items-center text-sm transition-colors ${
+                      isActive ? 'text-[#F2EFE9] font-medium' : 'text-[#8C8A84] hover:text-[#F2EFE9]'
                     }`}
                   >
+                    <span>{item.label}</span>
                     {isActive && (
                       <motion.span
-                        layoutId="studio-nav-active"
-                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 rounded-full bg-white/10 border border-white/10 -z-10"
+                        layoutId="atelier-nav-line"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="absolute bottom-2 inset-x-0 h-[1.5px] bg-[#E8522E]"
                       />
                     )}
-                    <span>{item.label}</span>
                   </a>
                 </li>
               );
@@ -80,7 +93,7 @@ export function Navbar() {
               href={PERSONAL_INFO.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] inline-flex items-center px-3.5 rounded-full border border-white/10 hover:border-white/30 text-xs font-medium text-[#F4F3EF] transition-colors"
+              className="min-h-[40px] inline-flex items-center px-4 border border-white/15 hover:border-[#E8522E] text-xs font-mono text-[#F2EFE9] hover:text-[#E8522E] transition-colors"
             >
               Resume
             </a>
@@ -91,7 +104,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#F4F3EF]"
+            className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#F2EFE9]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -105,16 +118,16 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-30 bg-[#06070B]/98 backdrop-blur-xl text-[#F4F3EF] flex flex-col justify-between px-6 pt-28 pb-10 md:hidden"
+            className="fixed inset-0 z-30 bg-[#070709]/98 backdrop-blur-xl text-[#F2EFE9] flex flex-col justify-between px-6 pt-28 pb-10 md:hidden"
           >
-            <nav aria-label="Mobile Navigation" className="space-y-2">
+            <nav aria-label="Mobile Navigation" className="space-y-3">
               {SECTIONS.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setMobileOpen(false)}
-                  className={`min-h-[52px] flex items-center px-4 rounded-2xl font-display text-3xl font-bold ${
-                    activeId === item.id ? 'text-[#F2643D]' : 'text-[#F4F3EF]'
+                  className={`min-h-[52px] flex items-center border-b border-white/8 font-display text-3xl font-bold ${
+                    activeId === item.id ? 'text-[#E8522E]' : 'text-[#F2EFE9]'
                   }`}
                 >
                   {item.label}
@@ -125,7 +138,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="min-h-[52px] flex items-center px-4 rounded-2xl font-display text-2xl font-semibold text-[#989AA6]"
+                className="min-h-[52px] flex items-center font-editorial italic text-3xl text-[#8C8A84]"
               >
                 Resume (PDF)
               </a>

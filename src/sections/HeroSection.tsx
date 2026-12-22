@@ -6,8 +6,8 @@ import { SplitText } from '../components/SplitText';
 import { MagneticButton } from '../components/MagneticButton';
 import { useSupports3D } from '../utils/deviceCapability';
 
-const CinematicHero3D = lazy(() =>
-  import('../components/CinematicHero3D').then((m) => ({ default: m.CinematicHero3D }))
+const AtelierHero3D = lazy(() =>
+  import('../components/AtelierHero3D').then((m) => ({ default: m.AtelierHero3D }))
 );
 
 export function HeroSection() {
@@ -22,49 +22,55 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative min-h-screen bg-[#06070B] text-[#F4F3EF] pt-28 pb-16 px-4 sm:px-8 flex flex-col justify-between overflow-hidden"
+      className="relative min-h-screen bg-[#070709] text-[#F2EFE9] pt-28 pb-14 px-4 sm:px-8 flex flex-col justify-between overflow-hidden"
     >
       {supports3D && mount3D ? (
-        <Suspense fallback={<HeroFallbackGlow />}>
-          <CinematicHero3D />
+        <Suspense fallback={<HeroFallbackAtmosphere />}>
+          <AtelierHero3D />
         </Suspense>
       ) : (
-        <HeroFallbackGlow />
+        <HeroFallbackAtmosphere />
       )}
 
       <div className="relative z-10 mx-auto max-w-6xl w-full my-auto py-12">
         <motion.div
-          initial={{ opacity: 0.99, y: 14 }}
+          initial={{ opacity: 0.99, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-3xl space-y-7"
+          className="max-w-3xl space-y-8"
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#131620]/80 backdrop-blur-md border border-white/10 text-xs text-[#989AA6]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>Available for Software Development Roles</span>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#8C8A84]">
+            <span className="inline-flex items-center gap-2 text-[#F2EFE9]">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              Available for Software Roles
+            </span>
+            <span className="text-white/20">/</span>
+            <span>B.Tech CSE, LPU (2023–2027)</span>
           </div>
 
           <div className="space-y-3">
-            <p className="text-sm font-semibold text-[#F2643D]">{PERSONAL_INFO.name}</p>
+            <p className="font-editorial italic text-2xl sm:text-3xl text-[#E8522E]">
+              {PERSONAL_INFO.name} — The Digital Atelier
+            </p>
             <SplitText
-              text="Crafting Digital Experiences That Merge Code & Motion"
+              text="Engineering Digital Products With Architectural Precision"
               as="h1"
-              className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.06] text-[#F4F3EF]"
+              className="font-display text-[2.05rem] sm:text-5xl lg:text-[3.9rem] font-extrabold leading-[1.06] text-[#F2EFE9]"
             />
           </div>
 
-          <p className="text-base sm:text-lg text-[#989AA6] max-w-xl leading-relaxed">
-            Computer Science student at Lovely Professional University (2023–2027), building client
-            storefronts, interactive 3D web applications, and practical software.
+          <p className="text-base sm:text-lg text-[#8C8A84] max-w-xl leading-relaxed">
+            Creative developer building client storefronts, interactive 3D web experiences, and
+            practical software applications.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <MagneticButton>
               <a
                 href="#work"
-                className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#F2643D] hover:bg-white text-[#06070B] text-sm font-semibold transition-colors"
+                className="min-h-[48px] inline-flex items-center gap-2.5 px-7 bg-[#E8522E] hover:bg-[#F2EFE9] text-[#070709] text-sm font-semibold transition-colors"
               >
-                <span>View My Work</span>
+                <span>View Selected Work</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </MagneticButton>
@@ -72,9 +78,9 @@ export function HeroSection() {
             <MagneticButton>
               <a
                 href="#contact"
-                className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-full bg-[#131620]/80 backdrop-blur-md hover:bg-white/10 border border-white/12 text-[#F4F3EF] text-sm font-medium transition-colors"
+                className="min-h-[48px] inline-flex items-center gap-2 px-7 border border-white/20 hover:border-[#F2EFE9] bg-[#070709]/60 backdrop-blur-sm text-[#F2EFE9] text-sm font-medium transition-colors"
               >
-                <span>Let&apos;s Connect</span>
+                <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </MagneticButton>
@@ -82,9 +88,9 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl w-full pt-8 flex items-center justify-between text-xs text-[#989AA6]">
-        <span>Interactive 3D Studio</span>
-        <a href="#work" className="hover:text-white transition-colors">
+      <div className="relative z-10 mx-auto max-w-6xl w-full pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#8C8A84]">
+        <span>Creative Frontend &amp; 3D Studio</span>
+        <a href="#work" className="hover:text-[#F2EFE9] transition-colors">
           Scroll to explore
         </a>
       </div>
@@ -92,11 +98,11 @@ export function HeroSection() {
   );
 }
 
-function HeroFallbackGlow() {
+function HeroFallbackAtmosphere() {
   return (
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-      <div className="absolute -top-24 right-[-10%] w-[420px] h-[420px] rounded-full bg-[#F2643D]/14 blur-[120px]" />
-      <div className="absolute bottom-[-15%] left-[-10%] w-[380px] h-[380px] rounded-full bg-[#6E8BFF]/12 blur-[120px]" />
+      <div className="absolute -top-24 right-[-10%] w-[420px] h-[420px] rounded-full bg-[#E8522E]/14 blur-[120px]" />
+      <div className="absolute bottom-[-15%] left-[-10%] w-[360px] h-[360px] rounded-full bg-slate-500/10 blur-[120px]" />
     </div>
   );
 }

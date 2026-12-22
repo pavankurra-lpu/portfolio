@@ -41,7 +41,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       {!loaded && <StudioPreloader onComplete={() => setLoaded(true)} />}
       <SpotlightCursor />
-      <div className="min-h-screen flex flex-col bg-[#06070B] text-[#F4F3EF] studio-grain overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-[#070709] text-[#F2EFE9] atelier-grain overflow-x-clip">
         <Navbar />
         <main className="flex-1">
           <HomePage />

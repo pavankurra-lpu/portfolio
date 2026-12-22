@@ -3,40 +3,46 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg-studio: #06070b;
-    --bg-surface: #0c0e14;
-    --bg-elevated: #131620;
-    --text-primary: #f4f3ef;
-    --text-muted: #989aa6;
-    --accent-warm: #f2643d;
+    --atelier-obsidian: #070709;
+    --atelier-charcoal: #111115;
+    --atelier-stone: #f2efe9;
+    --atelier-stone-alt: #e6e1d6;
+    --atelier-muted: #8c8a84;
+    --atelier-accent: #e8522e;
   }
 
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-studio);
-    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--atelier-obsidian);
+    color: var(--atelier-stone);
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
-/* Subtle studio film grain */
-.studio-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+.atelier-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #06070b;
+  background: #070709;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232736;
-  border-radius: 9999px;
+  background: #27272e;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f2643d;
+  background: #e8522e;
 }

@@ -28,9 +28,9 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
         if (mahiMaskRef.current) {
           gsap.fromTo(
             mahiMaskRef.current,
-            { clipPath: 'inset(8% 6% 8% 6% round 24px)' },
+            { clipPath: 'inset(6% 4% 6% 4%)' },
             {
-              clipPath: 'inset(0% 0% 0% 0% round 16px)',
+              clipPath: 'inset(0% 0% 0% 0%)',
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: mahiMaskRef.current,
@@ -51,29 +51,30 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
   }, []);
 
   return (
-    <section
-      id="work"
-      className="bg-[#0C0E14] text-[#F4F3EF] py-24 px-4 sm:px-8 border-t border-white/8"
-    >
-      <div className="mx-auto max-w-6xl space-y-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section id="work" className="bg-[#F2EFE9] text-[#070709] py-28 px-4 sm:px-8">
+      <div className="mx-auto max-w-6xl space-y-20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#070709]/12 pb-8">
           <div className="space-y-2">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold">Selected Work</h2>
-            <p className="text-sm sm:text-base text-[#989AA6] max-w-xl">
-              Client storefronts and personal engineering projects with live deployments.
-            </p>
+            <p className="font-editorial italic text-2xl text-[#E8522E]">Selected Works</p>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold">
+              Products &amp; Case Studies
+            </h2>
           </div>
+          <p className="text-sm text-[#5C5A54] max-w-sm">
+            Real client storefronts and engineering builds—click any frame to inspect problem,
+            architecture, and live views.
+          </p>
         </div>
 
         {/* Featured Client Work: MAHI Sarees and Dresses */}
         <PerspectiveCard>
-          <article className="rounded-3xl bg-[#131620] border border-white/10 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center shadow-2xl">
-            <div ref={mahiMaskRef} className="lg:col-span-7 overflow-hidden rounded-2xl">
+          <article className="border border-[#070709]/15 bg-[#E6E1D6] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div ref={mahiMaskRef} className="lg:col-span-7 overflow-hidden">
               <button
                 type="button"
                 data-cursor="view"
                 onClick={() => onSelectProject(mahi)}
-                className="w-full text-left group block relative bg-[#06070B]"
+                className="w-full text-left group block bg-[#070709]"
               >
                 <img
                   src={mahi.desktopImage}
@@ -85,29 +86,27 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                <span className="px-3 py-1 rounded-full bg-[#F2643D] text-[#06070B] font-semibold">
-                  Client Work
-                </span>
-                <span className="text-[#989AA6]">{mahi.status}</span>
-                <span className="text-[#989AA6]">• {mahi.location}</span>
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+                <span className="px-2.5 py-1 bg-[#070709] text-[#F2EFE9]">Client Work</span>
+                <span className="text-[#E8522E] font-medium">{mahi.status}</span>
+                <span className="text-[#5C5A54]">/ {mahi.location}</span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-4xl font-bold leading-tight">
+              <h3 className="font-display text-3xl sm:text-4xl font-bold leading-tight">
                 {mahi.title}
               </h3>
 
-              <p className="text-sm sm:text-base text-[#989AA6] leading-relaxed">{mahi.intro}</p>
+              <p className="text-sm sm:text-base text-[#5C5A54] leading-relaxed">{mahi.intro}</p>
 
-              <p className="text-xs text-[#F4F3EF]/85">
-                <span className="text-[#F2643D] font-medium">Contribution:</span> {mahi.role}
+              <p className="text-xs font-mono text-[#070709]">
+                Role: <span className="text-[#E8522E]">{mahi.role}</span>
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {mahi.techStack.slice(0, 7).map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 rounded-md bg-[#0C0E14] border border-white/6 text-xs text-[#D1D5DB]"
+                    className="px-2.5 py-1 border border-[#070709]/15 text-xs font-mono text-[#070709]"
                   >
                     {tech}
                   </span>
@@ -118,16 +117,16 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProject(mahi)}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full bg-[#F4F3EF] hover:bg-[#F2643D] text-[#06070B] text-xs sm:text-sm font-semibold transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-6 bg-[#070709] hover:bg-[#E8522E] text-[#F2EFE9] text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  <span>Case Study</span>
+                  <span>Inspect Case Study</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
                   href={mahi.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-full border border-white/15 hover:border-white text-xs sm:text-sm text-[#F4F3EF] transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-5 border border-[#070709]/25 hover:border-[#070709] text-xs sm:text-sm font-medium transition-colors"
                 >
                   <span>Live Site</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -137,81 +136,85 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
           </article>
         </PerspectiveCard>
 
-        {/* Supporting Personal Projects */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {PERSONAL_PROJECTS.map((project) => (
+        {/* Supporting Personal Projects in Editorial Asymmetric Rows */}
+        <div className="space-y-12">
+          {PERSONAL_PROJECTS.map((project, idx) => (
             <PerspectiveCard key={project.slug}>
-              <article className="h-full rounded-3xl bg-[#131620] border border-white/8 hover:border-white/20 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6">
-                <div className="space-y-5">
+              <article className="border-t border-[#070709]/15 pt-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                   <button
                     type="button"
                     data-cursor="view"
                     onClick={() => onSelectProject(project)}
-                    className="w-full text-left group block overflow-hidden rounded-2xl bg-[#06070B] aspect-[16/10]"
+                    className="w-full text-left group block overflow-hidden border border-[#070709]/12 bg-[#070709]"
                   >
                     <img
                       src={project.desktopImage}
                       alt={project.title}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </button>
+                </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#989AA6]">
+                <div className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#5C5A54]">
+                    <span className="text-[#E8522E]">{project.status}</span>
+                    <span>/</span>
                     <span>{project.category}</span>
-                    <span>{project.status}</span>
                   </div>
 
-                  <h3 className="font-display text-2xl font-bold text-[#F4F3EF]">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
                     {project.title}
                   </h3>
 
-                  <p className="text-sm text-[#989AA6] leading-relaxed">{project.intro}</p>
+                  <p className="text-sm sm:text-base text-[#5C5A54] leading-relaxed">
+                    {project.intro}
+                  </p>
 
-                  <p className="text-xs text-[#F4F3EF]/80">
-                    <span className="text-[#F2643D] font-medium">Contribution:</span> Concept,
-                    interface design &amp; frontend implementation
+                  <p className="text-xs font-mono text-[#070709]">
+                    Contribution: Concept, UI architecture &amp; frontend implementation
                   </p>
 
                   <div className="flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-md bg-[#0C0E14] border border-white/6 text-xs text-[#D1D5DB]"
+                        className="px-2.5 py-1 border border-[#070709]/15 text-xs font-mono text-[#070709]"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/8">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-5 rounded-full bg-[#F2643D] hover:bg-white text-[#06070B] text-xs font-semibold transition-colors"
-                  >
-                    <span>Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-full border border-white/15 hover:border-white text-xs text-[#F4F3EF] transition-colors"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={PERSONAL_INFO.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub repository"
-                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-white/15 hover:border-white text-[#989AA6] hover:text-white transition-colors ml-auto"
-                  >
-                    <GithubIcon className="w-4 h-4" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="min-h-[44px] inline-flex items-center gap-2 px-5 bg-[#070709] hover:bg-[#E8522E] text-[#F2EFE9] text-xs font-semibold transition-colors"
+                    >
+                      <span>Case Study</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 border border-[#070709]/25 hover:border-[#070709] text-xs font-medium transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={PERSONAL_INFO.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub repository"
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-[#070709]/20 hover:border-[#070709] text-[#070709] transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </article>
             </PerspectiveCard>
