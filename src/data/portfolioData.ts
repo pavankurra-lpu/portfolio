@@ -1,8 +1,12 @@
+export type ProjectType = 'client' | 'personal';
+
 export interface ProjectCaseStudy {
-  slug: 'snhop' | 'opd' | 'ekadanta' | 'aura-hr';
-  index: string;
+  type: ProjectType;
+  slug: 'mahi' | 'snhop' | 'opd' | 'ekadanta' | 'aura-hr';
   title: string;
   shortTitle: string;
+  location?: string;
+  role?: string;
   category: string;
   status: string;
   isFlagship?: boolean;
@@ -16,15 +20,16 @@ export interface ProjectCaseStudy {
   features: { title: string; detail: string }[];
   implementation: string[];
   techStack: string[];
-  mockupType: 'snhop' | 'ayuva' | 'ekadanta' | 'aurahr';
-  accentBg: string;
+  desktopImage: string;
+  mobileImage: string;
+  galleryImages?: { src: string; alt: string }[];
 }
 
 export const PERSONAL_INFO = {
-  name: 'KURRA PAVAN',
+  name: 'Kurra Pavan',
   displayName: 'Kurra Pavan',
-  monogram: '// KP',
-  headline: 'Building Digital Experiences Through Code & Creativity.',
+  monogram: 'KP',
+  headline: 'Building Digital Experiences Through Code & Creativity',
   description:
     'Computer Science graduate passionate about developing practical digital products, thoughtful interfaces, and technology-driven solutions.',
   email: 'pavankurra555@gmail.com',
@@ -35,11 +40,84 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
+    type: 'client',
+    slug: 'mahi',
+    title: 'MAHI Sarees and Dresses',
+    shortTitle: 'MAHI Sarees and Dresses',
+    location: 'Brodipet 5th Line, Guntur',
+    role: 'Design and development',
+    category: 'Boutique E-Commerce',
+    status: 'Launching soon',
+    isFlagship: true,
+    liveUrl: 'https://mahi-dresses-sarees.vercel.app/',
+    tagline:
+      'A boutique e-commerce website for sarees and dresses, with an owner-managed admin panel.',
+    intro:
+      'Designed and developed a boutique e-commerce storefront for MAHI Sarees and Dresses at Brodipet 5th Line, Guntur, pairing editorial product presentation with an owner-managed admin panel.',
+    problem:
+      'A local boutique expanding online needs effortless browsing across saree and dress collections on mobile, direct WhatsApp shopping for personal styling questions, and an admin panel the owner can update without touching code.',
+    solution:
+      'Built a fast, installable web app with curated collection and product pages, cart, wishlist, checkout flows, WhatsApp shopping integration, responsive WebP imagery, and an owner-managed admin workspace for products, stock, and home page content.',
+    features: [
+      {
+        title: 'Collections and Product Pages',
+        detail: 'Curated browsing across saree and dress collections with detailed product views.',
+      },
+      {
+        title: 'Cart, Wishlist and Checkout',
+        detail: 'Persistent shopping bag, saved wishlist items, and streamlined checkout flow.',
+      },
+      {
+        title: 'WhatsApp Shopping',
+        detail: 'Direct product inquiry and order assistance via WhatsApp.',
+      },
+      {
+        title: 'Owner-Managed Admin Panel',
+        detail: 'Manage products, inventory stock levels, and home page content independently.',
+      },
+      {
+        title: 'Responsive Images',
+        detail: 'Optimized responsive imagery for crisp viewing across mobile and desktop.',
+      },
+      {
+        title: 'Installable Web App',
+        detail: 'Progressive web app setup for quick home-screen access on mobile devices.',
+      },
+    ],
+    implementation: [
+      'React 19 and TypeScript storefront with Tailwind CSS styling',
+      'GSAP, Framer Motion, and Lenis smooth scrolling for boutique presentation',
+      'Embla Carousel and Swiper for touch-friendly product and collection galleries',
+      'Supabase backend integration for product catalog, stock, and home page content',
+      'Deployed on Vercel with responsive image optimization',
+    ],
+    techStack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'GSAP',
+      'Framer Motion',
+      'Lenis',
+      'Embla',
+      'Swiper',
+      'Supabase',
+      'Vercel',
+    ],
+    desktopImage: '/projects/mahi/hero-desktop.webp',
+    mobileImage: '/projects/mahi/hero-mobile.webp',
+    galleryImages: [
+      { src: '/projects/mahi/hero-desktop.webp', alt: 'MAHI Sarees and Dresses home hero' },
+      { src: '/projects/mahi/categories-desktop.webp', alt: 'MAHI collections and categories' },
+      { src: '/projects/mahi/product-desktop.webp', alt: 'MAHI collection and product view' },
+    ],
+  },
+  {
+    type: 'personal',
     slug: 'snhop',
-    index: '01',
     title: 'Smart National Highway Operations Platform',
     shortTitle: 'SNHOP',
-    category: 'Simulation Platform • Flagship',
+    category: 'Simulation Platform',
     status: 'Live Simulation',
     isFlagship: true,
     liveUrl: 'https://smart-national-highway-operations-p.vercel.app/',
@@ -85,12 +163,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Deployed on Vercel with responsive dark-command UI',
     ],
     techStack: ['JavaScript', 'HTML', 'CSS', 'Interactive Maps', 'Vercel'],
-    mockupType: 'snhop',
-    accentBg: '#121520',
+    desktopImage: '/projects/snhop/desktop.webp',
+    mobileImage: '/projects/snhop/mobile.webp',
   },
   {
+    type: 'personal',
     slug: 'opd',
-    index: '02',
     title: 'Hospital OPD Management Platform',
     shortTitle: 'AYUVA Health',
     category: 'Healthcare Web Application',
@@ -128,12 +206,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Hosted on Vercel for instant browser access',
     ],
     techStack: ['JavaScript', 'HTML', 'CSS', 'Web Portal UI', 'Vercel'],
-    mockupType: 'ayuva',
-    accentBg: '#0E2224',
+    desktopImage: '/projects/opd/desktop.webp',
+    mobileImage: '/projects/opd/mobile.webp',
   },
   {
+    type: 'personal',
     slug: 'ekadanta',
-    index: '03',
     title: 'Ekadanta Digital Solutions',
     shortTitle: 'Ekadanta',
     category: 'Digital Solutions & Brand Web',
@@ -145,7 +223,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     problem:
       'Service businesses need more than a generic brochure—they need clear service architecture, immediate credibility, and frictionless paths for prospective clients to request an audit or start a conversation.',
     solution:
-      'Designed a conversion-oriented web experience with structured service sections, editorial serif typography, clear pricing/audit navigation, and direct WhatsApp & marketing-plan calls to action.',
+      'Designed a conversion-oriented web experience with structured service sections, editorial typography, clear pricing/audit navigation, and direct WhatsApp & marketing-plan calls to action.',
     features: [
       {
         title: 'SEO & Generative Engine Optimization (GEO)',
@@ -171,16 +249,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Responsive layout deployed on Vercel',
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI', 'Vercel'],
-    mockupType: 'ekadanta',
-    accentBg: '#1A1610',
+    desktopImage: '/projects/ekadanta/desktop.webp',
+    mobileImage: '/projects/ekadanta/mobile.webp',
   },
   {
+    type: 'personal',
     slug: 'aura-hr',
-    index: '04',
     title: 'Aura HR — Employee Management Concept',
     shortTitle: 'Aura HR',
     category: 'Internal Business Tool Concept',
-    status: 'IN PROGRESS — EARLY PROTOTYPE',
+    status: 'In Progress — Early Prototype',
     isInProgress: true,
     liveUrl: 'https://hr-employee-dashboard-navy.vercel.app/',
     tagline: 'Experimental HR and employee management dashboard interface under active iteration.',
@@ -212,17 +290,45 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Deployed early prototype on Vercel for iterative UI testing',
     ],
     techStack: ['JavaScript', 'HTML', 'CSS', 'Dashboard UI', 'Vercel'],
-    mockupType: 'aurahr',
-    accentBg: '#101424',
+    desktopImage: '/projects/aura-hr/desktop.webp',
+    mobileImage: '/projects/aura-hr/mobile.webp',
   },
 ];
 
+export const CLIENT_PROJECTS = PROJECTS.filter((p) => p.type === 'client');
+export const PERSONAL_PROJECTS = PROJECTS.filter((p) => p.type === 'personal');
+
 export const SKILLS_GROUPED = [
   { category: 'Programming', items: ['Python', 'C', 'JavaScript'] },
-  { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript'] },
+  { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Tailwind CSS'] },
   { category: 'Backend', items: ['Node.js', 'Express.js'] },
-  { category: 'Libraries', items: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn'] },
+  { category: 'Libraries', items: ['Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn', 'GSAP', 'Framer Motion'] },
   { category: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Google Colab', 'Vercel'] },
+];
+
+export const ALL_SKILLS = [
+  'React',
+  'TypeScript',
+  'JavaScript',
+  'Python',
+  'C',
+  'Tailwind CSS',
+  'GSAP',
+  'Framer Motion',
+  'Lenis',
+  'Node.js',
+  'Express.js',
+  'HTML',
+  'CSS',
+  'Pandas',
+  'NumPy',
+  'Matplotlib',
+  'Scikit-learn',
+  'Git',
+  'GitHub',
+  'VS Code',
+  'Google Colab',
+  'Vercel',
 ];
 
 export const EXPERIENCE_ITEM = {

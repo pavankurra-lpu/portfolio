@@ -1,208 +1,214 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/portfolioData';
+import { CLIENT_PROJECTS, PERSONAL_PROJECTS } from '../data/portfolioData';
 import { PageTransition } from '../components/PageTransition';
 import { TextReveal } from '../components/TextReveal';
-import { ProjectMockup } from '../components/ProjectMockup';
+import { ProjectScreenshot } from '../components/ProjectScreenshot';
 
 export function WorkPage() {
-  const [snhop, opd, ekadanta, auraHr] = PROJECTS;
+  const mahi = CLIENT_PROJECTS[0];
+  const [snhop, opd, ekadanta, auraHr] = PERSONAL_PROJECTS;
 
   return (
     <PageTransition
       title="Selected Work — Kurra Pavan"
-      description="Explore case studies by Kurra Pavan: Smart National Highway Operations Platform (SNHOP), AYUVA Health OPD Portal, Ekadanta Digital Solutions, and Aura HR."
+      description="Client work and personal engineering projects by Kurra Pavan."
     >
-      <div className="bg-[#F4F2ED] bg-grid-paper bg-grain pt-32 pb-24 px-4 sm:px-8">
-        <div className="mx-auto max-w-6xl space-y-16">
-          {/* Header */}
+      <div className="bg-[#F4F2ED] pt-32 pb-24 px-4 sm:px-8">
+        <div className="mx-auto max-w-6xl space-y-20">
           <div className="max-w-3xl space-y-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D29]">
-              // Selected Work (04)
-            </span>
             <TextReveal
-              text="Projects built to solve real operational & digital challenges."
+              text="Selected Work"
               as="h1"
-              className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-[#0C0C0E] leading-[1.05]"
+              className="font-display text-4xl sm:text-6xl font-extrabold text-[#111113] leading-[1.06]"
             />
+            <p className="text-base sm:text-lg text-[#585650]">
+              Client work and personal projects built with real deployments.
+            </p>
           </div>
 
-          {/* 01 — SNHOP: Full-Width Dark Flagship Composition */}
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="relative rounded-3xl bg-[#0C0C0E] text-[#F4F2ED] p-6 sm:p-10 lg:p-12 overflow-hidden"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -top-8 right-6 font-display font-extrabold text-[8rem] sm:text-[11rem] text-white/[0.04]"
+          {/* Client Work Section */}
+          <section className="space-y-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+              Client work
+            </h2>
+
+            <motion.article
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="rounded-3xl bg-[#3D0E1D] text-[#F3E5AB] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
-              01
-            </span>
-            <div className="relative grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#FF4D29] text-white font-mono text-[11px] font-semibold">
-                    FLAGSHIP PROJECT
+                  <span className="px-3 py-1 rounded-full bg-[#D4AF37] text-[#2A0913] text-xs font-semibold">
+                    {mahi.status}
                   </span>
-                  <span className="font-mono text-xs text-[#A19E96]">{snhop.status}</span>
+                  <span className="text-xs text-[#F3E5AB]/80">{mahi.location}</span>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight">
-                  {snhop.title}
-                </h2>
-                <p className="text-sm sm:text-base text-[#A19E96] leading-relaxed">
-                  {snhop.intro}
+                <h3 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                  {mahi.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[#F3E5AB]/90 leading-relaxed">
+                  {mahi.intro}
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {snhop.techStack.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded-md bg-white/8 text-xs font-mono text-[#F4F2ED]/80"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs text-[#D4AF37]">Role: {mahi.role}</p>
                 <div className="pt-2">
                   <Link
-                    to={`/work/${snhop.slug}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F4F2ED] hover:bg-[#FF4D29] text-[#0C0C0E] hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                    to={`/work/${mahi.slug}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D4AF37] hover:bg-white text-[#2A0913] text-xs sm:text-sm font-semibold transition-colors"
                   >
-                    <span>Open SNHOP Case Study</span>
+                    <span>Open MAHI Case Study</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
+
+              <Link
+                to={`/work/${mahi.slug}`}
+                data-cursor="view"
+                className="lg:col-span-7 block group"
+              >
+                <ProjectScreenshot
+                  src={mahi.desktopImage}
+                  alt={mahi.title}
+                  layoutId={`project-hero-${mahi.slug}`}
+                  className="aspect-[16/10]"
+                  priority
+                />
+              </Link>
+            </motion.article>
+          </section>
+
+          {/* Personal Projects Section */}
+          <section className="space-y-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+              Personal projects
+            </h2>
+
+            {/* SNHOP Flagship */}
+            <article className="rounded-3xl bg-[#111113] text-[#F4F2ED] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-5">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#FF4D29] text-white text-xs font-semibold">
+                  {snhop.status}
+                </span>
+                <h3 className="font-display text-2xl sm:text-4xl font-bold leading-tight">
+                  {snhop.title}
+                </h3>
+                <p className="text-sm text-[#A19E96] leading-relaxed">{snhop.intro}</p>
+                <div className="flex flex-wrap gap-2">
+                  {snhop.techStack.map((t) => (
+                    <span key={t} className="px-2.5 py-1 rounded-full bg-white/8 text-xs">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  to={`/work/${snhop.slug}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F4F2ED] hover:bg-[#FF4D29] text-[#111113] hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span>Open SNHOP Case Study</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
               <Link
                 to={`/work/${snhop.slug}`}
-                data-cursor="VIEW"
-                className="lg:col-span-7 block transition-transform duration-500 hover:scale-[1.015]"
+                data-cursor="view"
+                className="lg:col-span-7 block group"
               >
-                <ProjectMockup project={snhop} />
+                <ProjectScreenshot
+                  src={snhop.desktopImage}
+                  alt={snhop.title}
+                  layoutId={`project-hero-${snhop.slug}`}
+                  className="aspect-[16/10]"
+                />
               </Link>
-            </div>
-          </motion.article>
+            </article>
 
-          {/* 02 & 03 — Asymmetric Two-Column Editorial Compositions */}
-          <div className="grid lg:grid-cols-12 gap-8">
-            {/* 02 — Hospital OPD (7 cols, stone surface) */}
-            <motion.article
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 rounded-3xl bg-[#EAE6DE] border border-[#0C0C0E]/12 p-6 sm:p-8 flex flex-col justify-between gap-6"
-            >
-              <Link
-                to={`/work/${opd.slug}`}
-                data-cursor="VIEW"
-                className="block transition-transform duration-500 hover:scale-[1.015]"
-              >
-                <ProjectMockup project={opd} />
-              </Link>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between font-mono text-xs text-[#5A5852]">
-                  <span>02 / {opd.category}</span>
-                  <span>{opd.status}</span>
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0C0C0E]">
-                  {opd.title}
-                </h2>
-                <p className="text-sm text-[#5A5852] leading-relaxed">{opd.intro}</p>
-                <div className="flex items-center justify-between pt-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    {opd.techStack.slice(0, 3).map((t) => (
-                      <span
-                        key={t}
-                        className="px-2.5 py-0.5 rounded-full bg-[#F4F2ED] border border-[#0C0C0E]/10 text-[11px] font-mono"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+            {/* OPD & Ekadanta Asymmetric Row */}
+            <div className="grid lg:grid-cols-12 gap-8">
+              <article className="lg:col-span-7 rounded-3xl bg-[#EAE6DE] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <Link to={`/work/${opd.slug}`} data-cursor="view" className="block group">
+                  <ProjectScreenshot
+                    src={opd.desktopImage}
+                    alt={opd.title}
+                    layoutId={`project-hero-${opd.slug}`}
+                    className="aspect-[16/10]"
+                  />
+                </Link>
+                <div className="space-y-3">
+                  <span className="text-xs font-medium text-[#585650]">{opd.status}</span>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+                    {opd.title}
+                  </h3>
+                  <p className="text-sm text-[#585650] leading-relaxed">{opd.intro}</p>
                   <Link
                     to={`/work/${opd.slug}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0E] hover:text-[#FF4D29]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111113] hover:text-[#FF4D29]"
                   >
                     <span>Case Study</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
-              </div>
-            </motion.article>
+              </article>
 
-            {/* 03 — Ekadanta (5 cols, dark warm obsidian) */}
-            <motion.article
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="lg:col-span-5 rounded-3xl bg-[#1A1610] text-[#F4F2ED] p-6 sm:p-8 flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between font-mono text-xs text-amber-300/80">
-                  <span>03 / BRAND &amp; WEB</span>
-                  <span>{ekadanta.status}</span>
+              <article className="lg:col-span-5 rounded-3xl bg-[#1A1610] text-[#F4F2ED] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <span className="text-xs text-amber-300">{ekadanta.status}</span>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold">{ekadanta.title}</h3>
+                  <p className="text-sm text-[#D1C9BA] leading-relaxed">{ekadanta.intro}</p>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold">{ekadanta.title}</h2>
-                <p className="text-sm text-[#D1C9BA] leading-relaxed">{ekadanta.intro}</p>
-              </div>
-              <Link
-                to={`/work/${ekadanta.slug}`}
-                data-cursor="VIEW"
-                className="block transition-transform duration-500 hover:scale-[1.015]"
-              >
-                <ProjectMockup project={ekadanta} />
-              </Link>
-              <Link
-                to={`/work/${ekadanta.slug}`}
-                className="inline-flex items-center justify-between pt-2 border-t border-white/10 font-mono text-xs uppercase tracking-wider text-amber-300 hover:text-white transition-colors"
-              >
-                <span>View Case Study</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </motion.article>
-          </div>
+                <Link to={`/work/${ekadanta.slug}`} data-cursor="view" className="block group">
+                  <ProjectScreenshot
+                    src={ekadanta.desktopImage}
+                    alt={ekadanta.title}
+                    layoutId={`project-hero-${ekadanta.slug}`}
+                    className="aspect-[16/10]"
+                  />
+                </Link>
+                <Link
+                  to={`/work/${ekadanta.slug}`}
+                  className="inline-flex items-center justify-between text-xs font-semibold text-amber-300 hover:text-white transition-colors"
+                >
+                  <span>View Case Study</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </article>
+            </div>
 
-          {/* 04 — Aura HR: Minimal Prototype Banner Composition */}
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="rounded-3xl border border-[#0C0C0E]/15 bg-[#F4F2ED] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
-          >
-            <Link
-              to={`/work/${auraHr.slug}`}
-              data-cursor="VIEW"
-              className="lg:col-span-5 block transition-transform duration-500 hover:scale-[1.015]"
-            >
-              <ProjectMockup project={auraHr} />
-            </Link>
-            <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-xs text-[#5A5852]">04 / PROTOTYPE</span>
-                <span className="px-3 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-600/30 font-mono text-[11px] font-semibold">
+            {/* Aura HR */}
+            <article className="rounded-3xl bg-[#EAE6DE] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+              <Link
+                to={`/work/${auraHr.slug}`}
+                data-cursor="view"
+                className="lg:col-span-5 block group"
+              >
+                <ProjectScreenshot
+                  src={auraHr.desktopImage}
+                  alt={auraHr.title}
+                  layoutId={`project-hero-${auraHr.slug}`}
+                  className="aspect-[16/10]"
+                />
+              </Link>
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-950 text-xs font-semibold">
                   {auraHr.status}
                 </span>
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0C0C0E]">
-                {auraHr.title}
-              </h2>
-              <p className="text-sm sm:text-base text-[#5A5852] leading-relaxed">{auraHr.intro}</p>
-              <div className="pt-2">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+                  {auraHr.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[#585650] leading-relaxed">{auraHr.intro}</p>
                 <Link
                   to={`/work/${auraHr.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0C0C0E] hover:bg-[#0C0C0E] hover:text-[#F4F2ED] text-xs font-mono uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111113] hover:bg-[#FF4D29] text-white text-xs font-semibold transition-colors"
                 >
                   <span>Inspect Prototype</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
-          </motion.article>
+            </article>
+          </section>
         </div>
       </div>
     </PageTransition>

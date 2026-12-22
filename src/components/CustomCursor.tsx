@@ -4,8 +4,7 @@ import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-moti
 export function CustomCursor() {
   const prefersReduced = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
-  const [label, setLabel] = useState<string>('');
-  const [hovered, setHovered] = useState(false);
+  const [isProject, setIsProject] = useState(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -24,19 +23,8 @@ export function CustomCursor() {
       mouseY.set(e.clientY);
 
       const target = e.target as HTMLElement | null;
-      const cursorZone = target?.closest('[data-cursor]') as HTMLElement | null;
-      const interactive = target?.closest('a, button');
-
-      if (cursorZone) {
-        setLabel(cursorZone.getAttribute('data-cursor') || '');
-        setHovered(true);
-      } else if (interactive) {
-        setLabel('');
-        setHovered(true);
-      } else {
-        setLabel('');
-        setHovered(false);
-      }
+      const projectEl = target?.closest('[data-cursor="view"]');
+      setIsProject(Boolean(projectEl));
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
@@ -53,18 +41,14 @@ export function CustomCursor() {
     >
       <motion.div
         animate={{
-          width: label ? 64 : hovered ? 32 : 14,
-          height: label ? 64 : hovered ? 32 : 14,
-          backgroundColor: label
-            ? 'rgba(255, 77, 41, 0.95)'
-            : hovered
-              ? 'rgba(255, 77, 41, 0.18)'
-              : 'rgba(12, 12, 14, 0.75)',
+          width: isProject ? 64 : 12,
+          height: isProject ? 64 : 12,
+          backgroundColor: isProject ? '#FF4D29' : '#111113',
         }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="rounded-full border border-[#FF4D29]/60 flex items-center justify-center text-[10px] font-mono font-semibold text-white tracking-wider shadow-sm"
+        className="rounded-full flex items-center justify-center text-xs font-medium text-white"
       >
-        {label && <span>{label}</span>}
+        {isProject && <span>View</span>}
       </motion.div>
     </motion.div>
   );

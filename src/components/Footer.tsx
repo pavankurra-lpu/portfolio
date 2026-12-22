@@ -8,26 +8,22 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#0C0C0E] text-[#F4F2ED] border-t border-white/10 pt-16 pb-10 px-4 sm:px-8">
+    <footer className="bg-[#111113] text-[#F4F2ED] pt-16 pb-10 px-4 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-12">
         <div className="grid md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-6 space-y-4">
-            <span className="font-mono text-xs text-[#FF4D29] uppercase tracking-widest">
-              {PERSONAL_INFO.monogram}
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-              Let&apos;s build something thoughtful.
+            <span className="text-sm font-semibold text-[#FF4D29]">{PERSONAL_INFO.monogram}</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold">
+              Let&apos;s build something thoughtful
             </h2>
             <p className="text-sm text-[#A19E96] max-w-md leading-relaxed">
-              Computer Science graduate focused on practical web applications, clean user
-              interfaces, and continuous technical growth.
+              Computer Science graduate focused on practical web applications, client storefronts,
+              and clean user interfaces.
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#A19E96]">
-              Navigation
-            </p>
+            <p className="text-xs font-medium text-[#A19E96]">Navigation</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/" className="link-underline text-[#F4F2ED]/85 hover:text-[#FF4D29]">
@@ -64,9 +60,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#A19E96]">
-              Connect
-            </p>
+            <p className="text-xs font-medium text-[#A19E96]">Connect</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <a
@@ -104,14 +98,14 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-xs text-[#A19E96]">
-            &copy; {new Date().getFullYear()} {PERSONAL_INFO.displayName}. All rights reserved.
+          <p className="text-xs text-[#A19E96]">
+            &copy; {new Date().getFullYear()} {PERSONAL_INFO.displayName}
           </p>
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-[#FF4D29] text-xs font-mono text-[#F4F2ED] hover:text-[#FF4D29] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-[#FF4D29] text-xs text-[#F4F2ED] hover:text-[#FF4D29] transition-colors"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5" />

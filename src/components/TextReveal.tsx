@@ -22,11 +22,11 @@ export function TextReveal({
         <span key={`${word}-${index}`} className="inline-block overflow-hidden mr-[0.26em] align-bottom">
           <motion.span
             className="inline-block"
-            initial={{ y: '110%', opacity: 0 }}
-            animate={{ y: '0%', opacity: 1 }}
+            initial={{ y: '100%' }}
+            animate={{ y: '0%' }}
             transition={{
-              duration: 0.55,
-              delay: delay + index * 0.045,
+              duration: 0.52,
+              delay: delay + index * 0.04,
               ease: [0.22, 1, 0.36, 1],
             }}
           >

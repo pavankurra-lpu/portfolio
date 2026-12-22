@@ -5,40 +5,27 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
+const LETTERS = 'Kurra Pavan'.split('');
+
 export function Preloader({ onComplete }: PreloaderProps) {
   const prefersReduced = useReducedMotion();
-  const [count, setCount] = useState(0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (prefersReduced) {
+    const alreadyShown = sessionStorage.getItem('kp_preloader_seen');
+    if (prefersReduced || alreadyShown) {
       setVisible(false);
       onComplete();
       return;
     }
 
-    const start = performance.now();
-    const duration = 850;
-    let frameId = 0;
+    sessionStorage.setItem('kp_preloader_seen', '1');
+    const timer = setTimeout(() => {
+      setVisible(false);
+      setTimeout(onComplete, 420);
+    }, 950);
 
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * 100));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setVisible(false);
-          setTimeout(onComplete, 450);
-        }, 120);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    return () => clearTimeout(timer);
   }, [prefersReduced, onComplete]);
 
   return (
@@ -47,34 +34,26 @@ export function Preloader({ onComplete }: PreloaderProps) {
         <motion.div
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
-          transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-[#0C0C0E] text-[#F4F2ED] flex flex-col justify-between p-6 sm:p-10"
+          transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[100] bg-[#111113] text-[#F4F2ED] flex items-center justify-center p-6"
           aria-hidden="true"
         >
-          <div className="flex items-center justify-between font-mono text-xs text-[#A19E96]">
-            <span>// KP — PORTFOLIO</span>
-            <span>2026 EDITION</span>
-          </div>
-
-          <div className="flex items-baseline justify-between gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight"
-            >
-              Kurra Pavan<span className="text-[#FF4D29]">.</span>
-            </motion.div>
-            <div className="font-mono text-3xl sm:text-5xl font-semibold tabular-nums text-[#F4F2ED]">
-              {String(count).padStart(2, '0')}
-            </div>
-          </div>
-
-          <div className="h-[1px] w-full bg-white/10 overflow-hidden">
-            <motion.div
-              className="h-full bg-[#FF4D29]"
-              style={{ width: `${count}%` }}
-            />
+          <div className="font-display text-4xl sm:text-6xl md:text-7xl font-bold flex overflow-hidden">
+            {LETTERS.map((char, idx) => (
+              <motion.span
+                key={`${char}-${idx}`}
+                initial={{ y: '100%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={{
+                  duration: 0.38,
+                  delay: idx * 0.035,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={char === ' ' ? 'w-4 sm:w-6' : 'inline-block'}
+              >
+                {char}
+              </motion.span>
+            ))}
           </div>
         </motion.div>
       )}

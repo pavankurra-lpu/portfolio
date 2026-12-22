@@ -35,20 +35,19 @@ export function Navbar() {
           mobileOpen ? 'rounded-2xl' : 'rounded-full'
         } ${
           scrolled || mobileOpen
-            ? 'bg-[#F4F2ED]/92 backdrop-blur-xl border-[#0C0C0E]/12 shadow-[0_8px_32px_rgba(12,12,14,0.08)]'
-            : 'bg-[#F4F2ED]/75 backdrop-blur-md border-[#0C0C0E]/8'
+            ? 'bg-[#F4F2ED]/95 backdrop-blur-xl border-[#111113]/12 shadow-[0_8px_32px_rgba(17,17,19,0.08)]'
+            : 'bg-[#F4F2ED]/85 backdrop-blur-md border-[#111113]/10'
         }`}
       >
         <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 gap-3">
           <Link
             to="/"
-            className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-[#0C0C0E] hover:text-[#FF4D29] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="text-sm font-semibold text-[#111113] hover:text-[#FF4D29] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             <span className="h-2 w-2 rounded-full bg-[#FF4D29]" />
             <span>{PERSONAL_INFO.monogram}</span>
           </Link>
 
-          {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
@@ -61,14 +60,14 @@ export function Navbar() {
                   <NavLink
                     to={item.to}
                     className={`relative px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-colors whitespace-nowrap ${
-                      isActive ? 'text-[#F4F2ED]' : 'text-[#5A5852] hover:text-[#0C0C0E]'
+                      isActive ? 'text-[#F4F2ED]' : 'text-[#585650] hover:text-[#111113]'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#0C0C0E] -z-10"
+                        className="absolute inset-0 rounded-full bg-[#111113] -z-10"
                       />
                     )}
                     <span>{item.label}</span>
@@ -78,7 +77,6 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* Right CTA */}
           <div className="hidden md:flex items-center shrink-0">
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
@@ -89,11 +87,10 @@ export function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-full text-[#0C0C0E] hover:bg-[#0C0C0E]/5 transition-colors"
+            className="md:hidden p-2 rounded-full text-[#111113] hover:bg-[#111113]/5 transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -101,7 +98,6 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -109,7 +105,7 @@ export function Navbar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="md:hidden overflow-hidden border-t border-[#0C0C0E]/10"
+              className="md:hidden overflow-hidden border-t border-[#111113]/10"
             >
               <div className="px-4 py-4 space-y-1">
                 {NAV_ITEMS.map((item) => {
@@ -123,8 +119,8 @@ export function Navbar() {
                       to={item.to}
                       className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#0C0C0E] text-[#F4F2ED]'
-                          : 'text-[#5A5852] hover:text-[#0C0C0E] hover:bg-[#0C0C0E]/5'
+                          ? 'bg-[#111113] text-[#F4F2ED]'
+                          : 'text-[#585650] hover:text-[#111113] hover:bg-[#111113]/5'
                       }`}
                     >
                       <span>{item.label}</span>
