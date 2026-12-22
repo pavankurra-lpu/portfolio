@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { ArrowUpRight, Eye, ExternalLink } from 'lucide-react';
 import { PROJECTS, ProjectCaseStudy } from '@/data/portfolioData';
+import { SnhopStorySection } from '@/sections/SnhopStorySection';
 import { LiquidWipe } from '@/components/LiquidWipe';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 
@@ -44,6 +45,7 @@ export function WorkPage() {
       title="Work — Kurra Pavan"
       description="Client storefronts, web applications, machine learning pipelines, and embedded systems by Kurra Pavan."
     >
+      <SnhopStorySection />
       <div className="bg-[#05070D] text-[#F3F5FA] pt-24 md:pt-32 pb-24 px-4 sm:px-8 min-h-screen">
         <div className="mx-auto max-w-6xl space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">

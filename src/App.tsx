@@ -23,6 +23,8 @@ const ContactPage = lazy(() =>
   import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
 
+const SkillsPage = lazy(() => import('@/pages/SkillsPage').then((m) => ({ default: m.SkillsPage })));
+
 gsap.registerPlugin(ScrollTrigger);
 
 function AnimatedRoutes() {
@@ -36,6 +38,7 @@ function AnimatedRoutes() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:slug" element={<ProjectCaseStudyPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

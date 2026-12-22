@@ -56,6 +56,11 @@ export function MobileDock() {
               <p className="font-display text-2xl font-bold text-[#F3F5FA]">{PERSONAL_INFO.name}</p>
               <nav aria-label="Additional Links" className="space-y-2">
                 <SheetClose asChild>
+                  <NavLink to="/skills" className="min-h-[48px] flex items-center px-3 rounded-xl text-lg font-medium text-[#F3F5FA] hover:bg-[#101624]">
+                    Skills
+                  </NavLink>
+                </SheetClose>
+                <SheetClose asChild>
                   <NavLink
                     to="/experience"
                     className="min-h-[48px] flex items-center px-3 rounded-xl text-lg font-medium text-[#F3F5FA] hover:bg-[#101624]"

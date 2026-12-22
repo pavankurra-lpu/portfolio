@@ -88,10 +88,10 @@ export function TextGenerateEffect({
       {parts.map((word, idx) => (
         <motion.span
           key={`${word}-${idx}`}
-          initial={{ opacity: 0.25 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0.06, filter: 'blur(10px)', y: 18 }}
+          whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.35, delay: idx * 0.025 }}
+          transition={{ duration: 0.35, delay: idx * 0.06 }}
           className="inline-block mr-[0.26em]"
         >
           {word}
@@ -110,9 +110,9 @@ export function BlurText({
 }) {
   return (
     <motion.h1
-      initial={{ opacity: 0.8, filter: 'blur(8px)', y: 10 }}
+      initial={{ opacity: 0, filter: 'blur(18px)', y: 40 }}
       animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {text}
@@ -131,10 +131,10 @@ export function BlurFade({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0.9, filter: 'blur(6px)', y: 12 }}
+      initial={{ opacity: 0, filter: 'blur(14px)', y: 56 }}
       whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

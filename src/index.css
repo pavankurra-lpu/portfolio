@@ -71,3 +71,19 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #ffb224;
 }
+
+.film-grain { background-image: none; }
+.film-grain::after {
+  content: '';
+  position: fixed;
+  inset: -100px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(4) infinite;
+}
+@keyframes grain { 25% { transform: translate(-40px, 25px); } 50% { transform: translate(30px, -35px); } 75% { transform: translate(-20px, -15px); } }
+.mesh { animation: mesh 9s ease-in-out infinite alternate; }
+@keyframes mesh { to { transform: translate(18%, 14%) scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .film-grain::after, .mesh { animation: none; } }

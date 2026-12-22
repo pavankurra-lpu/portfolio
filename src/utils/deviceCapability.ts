@@ -5,10 +5,6 @@ export function useSupports3D(): boolean {
 
   useEffect(() => {
     const evaluate = () => {
-      const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-      const noReducedMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cores = navigator.hardwareConcurrency ?? 4;
-      const decentCpu = cores >= 4;
 
       let hasWebGL = false;
       try {
@@ -21,7 +17,7 @@ export function useSupports3D(): boolean {
         hasWebGL = false;
       }
 
-      setSupported(isDesktop && noReducedMotion && decentCpu && hasWebGL);
+      setSupported(hasWebGL);
     };
 
     evaluate();

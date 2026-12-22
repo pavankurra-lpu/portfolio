@@ -29,7 +29,7 @@ export function HeroSection() {
       {/* Aceternity-style SVG Volumetric Spotlight */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-0 w-[120%] h-[85%] opacity-40"
+        className="pointer-events-none absolute z-[1] mix-blend-screen -top-24 left-0 w-[120%] h-[85%] opacity-40"
         viewBox="0 0 1200 800"
         fill="none"
       >
@@ -51,6 +51,8 @@ export function HeroSection() {
       ) : (
         <StaticHeroVisual />
       )}
+
+      <div aria-hidden="true" className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-r from-[#05070D]/85 via-[#05070D]/30 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-6xl w-full my-auto py-12 pointer-events-none">
         <div className="max-w-3xl space-y-7 pointer-events-auto">
@@ -96,7 +98,7 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl w-full pt-6 flex items-center justify-between text-xs text-[#8E97AD]">
         <span>B.Tech CSE, Lovely Professional University</span>
-        <span>{supports3D ? 'Drag the chrome ribbon or scroll' : 'Scroll to explore'}</span>
+        <span>{supports3D ? 'Click a panel to open the project' : 'Scroll to explore'}</span>
       </div>
     </section>
   );
